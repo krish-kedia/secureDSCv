@@ -216,14 +216,13 @@ def experiment_1_2(model, device, n_keys=2000):
     tau = 2.0 / math.sqrt(total_bits)
 
     if abs(pi - 0.5) < tau:
-        expected_runs = 1 + 2 * total_bits * pi * (1 - pi)
-        var_runs = 2 * total_bits * pi * (1 - pi) * (2 * total_bits * pi * (1 - pi) - 1)
-        if var_runs > 0:
-            z_runs = (runs - expected_runs) / math.sqrt(var_runs)
-            p_value_runs = erfc(abs(z_runs) / math.sqrt(2))
+        denom = 2.0 * math.sqrt(2.0 * total_bits) * pi * (1.0 - pi)
+        if denom > 0:
+            z_runs = abs(runs - 2.0 * total_bits * pi * (1.0 - pi)) / denom
+            p_value_runs = erfc(z_runs)
         else:
-            z_runs = 0
-            p_value_runs = 0
+            z_runs = 0.0
+            p_value_runs = 0.0
     else:
         z_runs = float('inf')
         p_value_runs = 0.0
@@ -301,21 +300,21 @@ def experiment_1_2(model, device, n_keys=2000):
         print(f"  [FAIL] FAIL — Significant randomness issues detected.")
 
     results = {
-        "total_bits_tested": total_bits,
+        "total_bits_tested": int(total_bits),
         "frequency_test": {
-            "ones_pct": round(proportion * 100, 2),
-            "p_value": round(p_value_freq, 6),
-            "pass": p_value_freq >= 0.01
+            "ones_pct": round(float(proportion * 100), 2),
+            "p_value": round(float(p_value_freq), 6),
+            "pass": bool(p_value_freq >= 0.01)
         },
         "runs_test": {
-            "total_runs": runs,
-            "p_value": round(p_value_runs, 6),
-            "pass": p_value_runs >= 0.01
+            "total_runs": int(runs),
+            "p_value": round(float(p_value_runs), 6),
+            "pass": bool(p_value_runs >= 0.01)
         },
         "per_bit_bias": {
             "biased_bits_40_60": int(biased_bits),
             "severely_biased_20_80": int(severely_biased),
-            "pass": severely_biased == 0
+            "pass": bool(severely_biased == 0)
         },
         "autocorrelation": {
             f"lag_{lag}": round(float(corr), 4) for lag, corr in autocorr_values
@@ -325,7 +324,7 @@ def experiment_1_2(model, device, n_keys=2000):
             "total_per_key": round(float(total_min_entropy), 2),
             "worst_bit": round(float(worst_bit_entropy), 4)
         },
-        "tests_passed": tests_passed,
+        "tests_passed": int(tests_passed),
         "total_tests": 5
     }
     return results
@@ -509,8 +508,21 @@ if __name__ == "__main__":
         "experiment_1_3_attacker_test": r3,
     }
 
+    def _json_safe(obj):
+        if isinstance(obj, dict):
+            return {k: _json_safe(v) for k, v in obj.items()}
+        if isinstance(obj, (list, tuple)):
+            return [_json_safe(v) for v in obj]
+        if isinstance(obj, (np.bool_,)):
+            return bool(obj)
+        if isinstance(obj, (np.integer,)):
+            return int(obj)
+        if isinstance(obj, (np.floating,)):
+            return float(obj)
+        return obj
+
     with open("validation_results.json", "w") as f:
-        json.dump(all_results, f, indent=2)
+        json.dump(_json_safe(all_results), f, indent=2)
 
     print("\n" + "=" * 60)
     print("ALL PRIORITY 1 EXPERIMENTS COMPLETE")

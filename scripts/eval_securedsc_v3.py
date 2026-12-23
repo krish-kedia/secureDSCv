@@ -47,6 +47,7 @@ from scripts.csi_keygen_v3 import (
 from scripts.model_v2 import cumulative_bleu4, load_bert_tokenizer, load_eval_split_tokens
 from scripts.model_v3 import KeyConditionedDecryptorV3, SecureDSCV3
 from scripts.refine_csi_keygen import CSIKeyGeneratorV2Odd, H_1P, H_2P, chase_decode_single
+from scripts.v3_common import eval_test_split, strip_after_sep
 from scripts.train_securedsc_v2 import (
     cross_entropy_loss,
     make_autocast,
@@ -67,7 +68,7 @@ STOPWORDS = {
 # Precomputed J0(2*pi*d/lambda_c) = rho_s inverse physical antenna distances (wavelengths)
 SPATIAL_DIST_LAMBDA = {
     0.00: 0.383,  # first zero of J0(x) at x=2.4048 -> 2.4048/(2*pi) = 0.3827 lambda
-    0.25: 0.303,
+    0.25: 0.311,
     0.50: 0.242,
     0.75: 0.163,
     0.90: 0.101,
@@ -77,6 +78,10 @@ SPATIAL_DIST_LAMBDA = {
 
 def _pm_from_bits(bits_np: np.ndarray, device: torch.device) -> torch.Tensor:
     return torch.from_numpy(bits_np.astype(np.float32) * 2.0 - 1.0).to(device)
+
+
+def random_keys(n: int, dim: int, device: torch.device) -> torch.Tensor:
+    return torch.randint(0, 2, (n, dim), device=device).float() * 2.0 - 1.0
 
 
 def flip_k_bits(key_pm: torch.Tensor, k_bits: int, seed: int = 42) -> torch.Tensor:
@@ -95,6 +100,7 @@ def compute_sentence_metrics(pred_toks: torch.Tensor, ref_toks: torch.Tensor, to
     """Computes per-sentence BLEU-1, BLEU-4, Cumul-4, Content-Word F1, and Embedding Cosine Sim."""
     special = {"[PAD]", "[CLS]", "[SEP]"}
     b1_list, b4_list, c4_list, cf1_list, ecos_list = [], [], [], [], []
+    pred_toks = strip_after_sep(pred_toks, tokenizer.sep_token_id)
     if emb_weight is not None:
         emb_norm = F.normalize(emb_weight.detach().cpu().float(), dim=-1)
 
@@ -147,6 +153,7 @@ def summarize_with_ci(vals, n_boot: int = 1000, seed: int = 42):
     return {"mean": round(mean, 4), "ci95_lo": round(float(lo), 4), "ci95_hi": round(float(hi), 4)}
 
 
+@torch.no_grad()
 def derive_mode_keys(mode: str, model, kg128, n_sents: int, snr_db: float, rho_corr: float, device: torch.device, seed: int):
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -198,6 +205,18 @@ def batched_alice_forward(model, srcs, ka, snr_db: float, device: torch.device, 
 
 
 @torch.no_grad()
+def batched_ar_decode(decode_fn, y_all: torch.Tensor, key_all: torch.Tensor = None, max_len: int = 20, sos_token: int = 101, bs: int = 128):
+    toks = []
+    for s0 in range(0, y_all.size(0), bs):
+        s1 = min(s0 + bs, y_all.size(0))
+        if key_all is not None:
+            toks.append(decode_fn(y_all[s0:s1], key_all[s0:s1], max_len, sos_token))
+        else:
+            toks.append(decode_fn(y_all[s0:s1], max_len, sos_token))
+    return torch.cat(toks, dim=0)
+
+
+@torch.no_grad()
 def eval_snr_modes(model, kg128, modes, srcs, tokenizer, snr_list, rho_corr: float, device: torch.device, seed: int = 42):
     model.eval()
     sos = tokenizer.cls_token_id
@@ -213,8 +232,8 @@ def eval_snr_modes(model, kg128, modes, srcs, tokenizer, snr_list, rho_corr: flo
             bit_kar = float(((ka > 0) == (kb > 0)).float().mean().item() * 100.0)
             exact_kar = float(((ka > 0) == (kb > 0)).all(dim=-1).float().mean().item() * 100.0)
             yb, ye = batched_alice_forward(model, srcs, ka, snr_db, device)
-            bob_tok = model.autoregressive_decode_with_key(yb, kb, srcs.size(1), sos)
-            eve_tok = model.autoregressive_decode_eve(ye, srcs.size(1), sos)
+            bob_tok = batched_ar_decode(model.autoregressive_decode_with_key, yb, kb, srcs.size(1), sos)
+            eve_tok = batched_ar_decode(model.autoregressive_decode_eve, ye, None, srcs.size(1), sos)
 
             bm = compute_sentence_metrics(bob_tok.cpu(), srcs, tokenizer, emb_w)
             em = compute_sentence_metrics(eve_tok.cpu(), srcs, tokenizer, emb_w)
@@ -257,7 +276,7 @@ def eval_whitebox_key_sensitivity(model, srcs, tokenizer, rho_corr: float, devic
         "exact_match_0flips": ka.clone(),
         "avalanche_1bit_flip": flip_k_bits(ka, 1, seed=101),
         "avalanche_4bit_flip": flip_k_bits(ka, 4, seed=102),
-        "random_wrong_key": flip_k_bits(ka, 32, seed=103),
+        "random_wrong_key": random_keys(n_sents, 64, device),
     }
     print(f"\n=== White-Box Key Sensitivity Test @ {snr_db:.0f} dB ({n_sents} sents) ===")
     res = {}
@@ -288,16 +307,17 @@ def eval_posthoc_strong_eve(
     eve_epochs: int = 8,
     train_subset_n: int = 120000,
     seed: int = 42,
+    key_source: str = "bch_lhl",
+    rho_corr: float = 0.80,
 ):
     """
     Major Issue #4 fix: Freezes trained Alice completely and trains TWO fresh post-hoc
     adversaries independently (no GAN co-training interference):
-      1. FreshEve_Scratch: brand new Eve decoder trained from scratch on (y_bar, m) pairs.
+      1. FreshEve_Scratch: brand new Eve decoder + key_proj trained from scratch on (y_bar, m) pairs.
       2. FreshEve_WhiteBoxInit: initialized with Bob's EXACT trained ch_decoder, decryptor,
-         and sem_decoder weights (Kerckhoffs topology + weight transfer minus key_A!).
+         sem_decoder, and key_proj weights (Kerckhoffs topology + weight transfer minus key_A!).
     """
     from model import ChannelDecoder, SemanticDecoder
-    from scripts.model_v2 import _fp32_context
 
     model.eval()
     for p in model.parameters():
@@ -310,28 +330,38 @@ def eval_posthoc_strong_eve(
     emb_w = model.sem_encoder.embedding.weight
     vocab_size = tokenizer.vocab_size
 
+    def _sample_alice_keys(n_b: int):
+        if key_source == "zero_comm":
+            ha, _, _ = simulate_csi_torch(n_b, 64, snr_db, rho_corr=rho_corr, device=device)
+            return model.csi_key_gen(ha)
+        ka = torch.sign(torch.randn(n_b, 64, device=device))
+        return torch.where(ka == 0, torch.ones_like(ka), ka)
+
     def _build_eve_clone(from_bob: bool):
         ch_dec = ChannelDecoder(16, model.d_model).to(device)
         dec = KeyConditionedDecryptorV3(model.d_model, model.key_dim, 8, 4).to(device)
         sem_dec = SemanticDecoder(vocab_size, model.d_model, 8, 4).to(device)
+        k_proj = nn.Sequential(nn.Linear(model.key_dim, model.d_model), nn.Tanh()).to(device)
         if from_bob:
             ch_dec.load_state_dict(model.ch_decoder.state_dict())
             dec.load_state_dict(model.decryptor.state_dict())
             sem_dec.load_state_dict(model.sem_decoder.state_dict())
-        return ch_dec, dec, sem_dec
+            k_proj.load_state_dict(model.key_proj.state_dict())
+        return ch_dec, dec, sem_dec, k_proj
 
-    print(f"\n=== Post-Hoc Frozen-Alice Strong Eve Evaluation ({train_subset_n:,} pairs, {eve_epochs} epochs @ {snr_db:.0f} dB) ===")
+    print(f"\n=== Post-Hoc Frozen-Alice Strong Eve Evaluation ({train_subset_n:,} pairs, {eve_epochs} epochs @ {snr_db:.0f} dB, key_source={key_source}) ===")
     posthoc_res = {}
 
     for label, init_from_bob in [("FreshEve_Scratch", False), ("FreshEve_WhiteBoxInit", True)]:
-        ch_dec, dec, sem_dec = _build_eve_clone(init_from_bob)
-        eve_mods = list(ch_dec.parameters()) + list(dec.parameters()) + list(sem_dec.parameters())
+        ch_dec, dec, sem_dec, k_proj = _build_eve_clone(init_from_bob)
+        eve_mods = list(ch_dec.parameters()) + list(dec.parameters()) + list(sem_dec.parameters()) + list(k_proj.parameters())
         opt = optim.AdamW(eve_mods, lr=3e-4, betas=(0.9, 0.98), weight_decay=0.01)
         scaler = make_grad_scaler(device, enabled=use_scaler)
 
         ch_dec.train()
         dec.train()
         sem_dec.train()
+        k_proj.train()
         bs = 256
         n_tr = sub_train.size(0)
         for ep in range(1, eve_epochs + 1):
@@ -343,15 +373,14 @@ def eval_posthoc_strong_eve(
                 B = batch.size(0)
                 with torch.no_grad():
                     with make_autocast(device, amp_dtype):
-                        ka = torch.sign(torch.randn(B, 64, device=device))
-                        ka = torch.where(ka == 0, torch.ones_like(ka), ka)
+                        ka = _sample_alice_keys(B)
                         _, y_bar = model.forward_alice_with_key(batch, ka, snr_db=snr_db)
                 k_guess = torch.sign(torch.randn(B, 64, device=device))
                 k_guess = torch.where(k_guess == 0, torch.ones_like(k_guess), k_guess)
                 opt.zero_grad(set_to_none=True)
                 with make_autocast(device, amp_dtype):
                     f_bar = ch_dec(y_bar)
-                    f_dec = dec(f_bar, k_guess, model._key_embedding(k_guess))
+                    f_dec = dec(f_bar, k_guess, k_proj(k_guess.float()).unsqueeze(1))
                     logits = sem_dec(f_dec, batch[:, :-1])
                     loss = cross_entropy_loss(logits, batch[:, 1:])
                 scaler.scale(loss).backward()
@@ -368,15 +397,15 @@ def eval_posthoc_strong_eve(
         ch_dec.eval()
         dec.eval()
         sem_dec.eval()
+        k_proj.eval()
         with torch.no_grad():
             n_te = min(250, test_srcs.size(0))
             te_sub = test_srcs[:n_te]
-            ka_te = torch.sign(torch.randn(n_te, 64, device=device))
-            ka_te = torch.where(ka_te == 0, torch.ones_like(ka_te), ka_te)
+            ka_te = _sample_alice_keys(n_te)
             _, ye_te = batched_alice_forward(model, te_sub, ka_te, snr_db, device)
             k_g = torch.sign(torch.randn(n_te, 64, device=device))
             k_g = torch.where(k_g == 0, torch.ones_like(k_g), k_g)
-            mem = dec(ch_dec(ye_te), k_g, model._key_embedding(k_g))
+            mem = dec(ch_dec(ye_te), k_g, k_proj(k_g.float()).unsqueeze(1))
             gen = torch.full((n_te, 1), sos, dtype=torch.long, device=device)
             for _ in range(te_sub.size(1) - 1):
                 lg = sem_dec(mem, gen)
@@ -415,15 +444,20 @@ def eval_correlated_eve_v3(model, kg128, srcs, tokenizer, rho_corr: float, devic
         ke_z = model.csi_key_gen(he)
         _, y_ez = batched_alice_forward(model, sub, ka_z, snr_db, device)
         et_z = model.autoregressive_decode_eve_with_key(y_ez, ke_z, sub.size(1), sos)
+        wb_z = model.autoregressive_decode_with_key(y_ez, ke_z, sub.size(1), sos)
         mz = compute_sentence_metrics(et_z.cpu(), sub, tokenizer, emb_w)
+        mwz = compute_sentence_metrics(wb_z.cpu(), sub, tokenizer, emb_w)
         row = {
             "dist_lambda_c": SPATIAL_DIST_LAMBDA[rho_s],
             "zc_eve_bit_kar_pct": round(float(((ka_z > 0) == (ke_z > 0)).float().mean().item() * 100.0), 2),
             "zc_eve_c4": summarize_with_ci(mz["cumul4"])["mean"],
             "zc_eve_cf1": summarize_with_ci(mz["content_f1"])["mean"],
+            "zc_whitebox_c4": summarize_with_ci(mwz["cumul4"])["mean"],
         }
 
         if kg128 is not None:
+            ha2, hb2, he2 = simulate_csi_torch(n_sents, 64, snr_db, rho_corr=rho_corr, device=device, rho_spatial_eve=rho_s)
+            ha3, hb3, he3 = simulate_csi_torch(n_sents, 64, snr_db, rho_corr=rho_corr, device=device, rho_spatial_eve=rho_s)
             sa = kg128.forward_raw(ha.cpu()).numpy()
             sb = kg128.forward_raw(hb.cpu()).numpy()
             se = kg128.forward_raw(he.cpu()).numpy()
@@ -442,14 +476,45 @@ def eval_correlated_eve_v3(model, kg128, srcs, tokenizer, rho_corr: float, devic
 
             ka_pm, ke_pm = _pm_from_bits(ka_b, device), _pm_from_bits(ke_b, device)
             _, y_eb = batched_alice_forward(model, sub, ka_pm, snr_db, device)
-            # Test Eve attacking with both her own decoder AND Kerckhoffs white-box Bob decoder using ke_b!
             et_b_eve = model.autoregressive_decode_eve_with_key(y_eb, ke_pm, sub.size(1), sos)
             et_b_wb = model.autoregressive_decode_with_key(y_eb, ke_pm, sub.size(1), sos)
             mb_eve = compute_sentence_metrics(et_b_eve.cpu(), sub, tokenizer, emb_w)
             mb_wb = compute_sentence_metrics(et_b_wb.cpu(), sub, tokenizer, emb_w)
+            row["bch1p_eve_bit_kar_pct"] = round(float(np.mean(ka_b == ke_b) * 100.0), 2)
             row["bch1p_eve_exact_pct"] = round(float(np.mean(np.all(ka_b == ke_b, axis=1)) * 100.0), 2)
             row["bch1p_eve_c4"] = summarize_with_ci(mb_eve["cumul4"])["mean"]
             row["bch1p_whitebox_c4"] = summarize_with_ci(mb_wb["cumul4"])["mean"]
+
+            # Also evaluate V3 primary 3P-BCH-LHL under spatially correlated Eve
+            sa_3 = np.concatenate([sa, kg128.forward_raw(ha2.cpu()).numpy(), kg128.forward_raw(ha3.cpu()).numpy()], 1)
+            sb_3 = np.concatenate([sb, kg128.forward_raw(hb2.cpu()).numpy(), kg128.forward_raw(hb3.cpu()).numpy()], 1)
+            se_3 = np.concatenate([se, kg128.forward_raw(he2.cpu()).numpy(), kg128.forward_raw(he3.cpu()).numpy()], 1)
+            ka_3, _, syn_3, mask_3 = run_3p_bch_lhl_reconcile(sa_3, sb_3, H_2P, seed=42 + int(rho_s * 100), decode_bob=False)
+            ke_3 = np.zeros_like(ka_3)
+            rng_3 = np.random.default_rng(42 + int(rho_s * 100))
+            for i in range(n_sents):
+                t_mat3 = build_random_toeplitz_bits(64, 216, rng_3)
+                chosen3 = np.flatnonzero(mask_3[i])
+                sel_e_all = (se_3[i, chosen3] > 0).astype(np.uint8)
+                conf_e_all = se_3[i, chosen3]
+                e0, e1 = sel_e_all[0::2], sel_e_all[1::2]
+                c0, c1 = conf_e_all[0::2], conf_e_all[1::2]
+                syn_e0 = (H_2P @ e0) & 1
+                syn_e1 = (H_2P @ e1) & 1
+                r0 = chase_decode_single(e0, c0, syn_3[i, :42] ^ syn_e0, H_2P, 6, 4)
+                r1 = chase_decode_single(e1, c1, syn_3[i, 42:] ^ syn_e1, H_2P, 6, 4)
+                ke_3[i] = (np.concatenate([r0, r1]) @ t_mat3.T) & 1
+
+            ka_3pm, ke_3pm = _pm_from_bits(ka_3, device), _pm_from_bits(ke_3, device)
+            _, y_e3 = batched_alice_forward(model, sub, ka_3pm, snr_db, device)
+            et_3_eve = model.autoregressive_decode_eve_with_key(y_e3, ke_3pm, sub.size(1), sos)
+            et_3_wb = model.autoregressive_decode_with_key(y_e3, ke_3pm, sub.size(1), sos)
+            m3_eve = compute_sentence_metrics(et_3_eve.cpu(), sub, tokenizer, emb_w)
+            m3_wb = compute_sentence_metrics(et_3_wb.cpu(), sub, tokenizer, emb_w)
+            row["bch3p_lhl_eve_bit_kar_pct"] = round(float(np.mean(ka_3 == ke_3) * 100.0), 2)
+            row["bch3p_lhl_eve_exact_pct"] = round(float(np.mean(np.all(ka_3 == ke_3, axis=1)) * 100.0), 2)
+            row["bch3p_lhl_eve_c4"] = summarize_with_ci(m3_eve["cumul4"])["mean"]
+            row["bch3p_lhl_whitebox_c4"] = summarize_with_ci(m3_wb["cumul4"])["mean"]
         print(f"  rho_s={rho_s:.2f} (d~{row['dist_lambda_c']:.3f}l) -> {row}")
         out[str(rho_s)] = row
     return out
@@ -460,8 +525,11 @@ def profile_clean_hardware(model, kg128, device: torch.device):
     model.eval()
     p_cnt = lambda m: int(sum(p.numel() for p in m.parameters()))
     alice_p = p_cnt(model.sem_encoder) + p_cnt(model.encryptor) + p_cnt(model.ch_encoder) + p_cnt(model.key_proj) + p_cnt(model.csi_key_gen)
+    if model.sym_rot is not None:
+        alice_p += p_cnt(model.sym_rot)
     bob_p = p_cnt(model.ch_decoder) + p_cnt(model.decryptor) + p_cnt(model.sem_decoder)
-    eve_p = p_cnt(model.eve_ch_dec) + p_cnt(model.eve_decryptor) + p_cnt(model.eve_sem_dec)
+    eve_p = p_cnt(model.eve_ch_dec) + p_cnt(model.eve_decryptor) + p_cnt(model.eve_sem_dec) + p_cnt(model.eve_key_proj)
+    kg128_p = p_cnt(kg128) if kg128 is not None else 0
 
     src = torch.randint(10, 1000, (1, 20), device=device)
     ha, hb, _ = simulate_csi_torch(1, 64, 12.0, rho_corr=0.80, device=device)
@@ -509,7 +577,8 @@ def profile_clean_hardware(model, kg128, device: torch.device):
         }
         flops["alice_plus_bob_e2e_inference"] = flops["alice_tx"] + flops["bob_ar_rx"]
         flops["eve_ar_rx_training_only"] = count_flops(lambda: model.autoregressive_decode_eve(yb, 20, 101))
-    except Exception:
+    except Exception as exc:
+        print(f"[Warn] FLOP profiling skipped due to: {exc}")
         flops = {}
 
     lat = {
@@ -519,6 +588,8 @@ def profile_clean_hardware(model, kg128, device: torch.device):
             "alice_tx": alice_p,
             "bob_rx": bob_p,
             "inference_alice_plus_bob_total": alice_p + bob_p,
+            "csi_key_gen_128_used_by_bch_modes": kg128_p,
+            "inference_total_bch_mode": alice_p + bob_p - p_cnt(model.csi_key_gen) + kg128_p,
             "eve_training_only": eve_p,
             "full_training_checkpoint_total": alice_p + bob_p + eve_p,
         },
@@ -548,7 +619,9 @@ def main():
     p.add_argument("--rho_corr", type=float, default=0.80)
     p.add_argument("--num_sentences", type=int, default=500)
     p.add_argument("--snr_range", type=float, nargs="+", default=[0, 3, 6, 9, 12, 15])
+    p.add_argument("--key_source", choices=["ideal", "bch_lhl", "bch_2p", "zero_comm"], default="bch_lhl")
     p.add_argument("--skip_posthoc_eve", action="store_true")
+    p.add_argument("--scramble", action="store_true", help="evaluate with the hash-derived scramble and equal-energy sentences")
     p.add_argument("--posthoc_epochs", type=int, default=8)
     p.add_argument("--posthoc_train_n", type=int, default=120000)
     args = p.parse_args()
@@ -560,43 +633,64 @@ def main():
 
     cache_path = args.cache_path if os.path.isabs(args.cache_path) else os.path.join(ROOT_DIR, args.cache_path)
     all_ids = torch.load(cache_path, map_location="cpu", weights_only=True)
-    tr_sz = int(0.9 * len(all_ids))
-    tr_sub, te_sub = torch.utils.data.random_split(
-        range(len(all_ids)), [tr_sz, len(all_ids) - tr_sz], generator=torch.Generator().manual_seed(42)
-    )
-    train_tokens = all_ids[tr_sub.indices].contiguous()
-    srcs = all_ids[te_sub.indices[: args.num_sentences]].contiguous()
+    train_tokens, srcs = eval_test_split(all_ids, args.num_sentences)
     del all_ids
 
-    model = SecureDSCV3(vocab_size=tokenizer.vocab_size).to(device)
     mpath = args.model_path if os.path.isabs(args.model_path) else os.path.join(ROOT_DIR, args.model_path)
-    model.load_state_dict(torch.load(mpath, map_location=device, weights_only=True))
+    loaded = torch.load(mpath, map_location=device, weights_only=False)
+    state_dict = loaded["model_state_dict"] if isinstance(loaded, dict) and "model_state_dict" in loaded else loaded
+    has_sym_rot = any(k.startswith("sym_rot.") for k in state_dict)
+    model = SecureDSCV3(vocab_size=tokenizer.vocab_size, symbol_rotation=has_sym_rot).to(device)
+    model.load_state_dict(state_dict)
     model.eval()
+    if args.scramble:
+        torch.manual_seed(0)
+        model.calibrate_scramble(train_tokens[:1000].to(device))
+        print(f"[Eval V3] Scramble ON, sentence norm {model.sentence_norm:.4f}")
     print(f"[Eval V3] Loaded {mpath} on {device} (Tokenizer={tok_src})")
 
     kg128 = None
     kpath = args.keygen_ckpt if os.path.isabs(args.keygen_ckpt) else os.path.join(ROOT_DIR, args.keygen_ckpt)
     if os.path.exists(kpath):
         bundle = torch.load(kpath, map_location="cpu", weights_only=True)
-        kg_key = "kg_corr_128" if "kg_corr_128" in bundle else ("kg_odd_128" if "kg_odd_128" in bundle else None)
+        kg_key = "kg_iid_128" if args.rho_corr <= 0.0 and "kg_iid_128" in bundle else "kg_corr_128" if "kg_corr_128" in bundle else ("kg_odd_128" if "kg_odd_128" in bundle else None)
         if kg_key:
             kg128 = CSIKeyGeneratorV2Odd(64, 256, 128, quantize=True)
             kg128.load_state_dict(bundle[kg_key])
             kg128.eval()
             print(f"[Eval V3] Loaded {kg_key} <- {kpath}")
 
+    if kg128 is None:
+        print(f"[Warn] {kpath} missing: BCH modes will be SKIPPED. Run Stage 1 first.")
     modes = ["ideal_key", "zero_comm"] + (["bch_1probe", "bch_2probe", "3p_bch_lhl"] if kg128 is not None else [])
     results = {
         "model_path": mpath,
+        "key_source": args.key_source,
         "rho_corr": args.rho_corr,
         "num_sentences": srcs.size(0),
-        "tokenization_note": "Greedy autoregressive decoding; WordPiece subword tokens (bert-base-uncased) with [PAD]/[CLS]/[SEP] excluded.",
-        "snr_sweeps": eval_snr_modes(model, kg128, modes, srcs, tokenizer, args.snr_range, args.rho_corr, device),
-        "multi_seed_12db_3p_bch_lhl": {},
-        "whitebox_key_sensitivity_12db": eval_whitebox_key_sensitivity(model, srcs, tokenizer, args.rho_corr, device, snr_db=12.0),
-        "correlated_eve_12db": eval_correlated_eve_v3(model, kg128, srcs, tokenizer, args.rho_corr, device, snr_db=12.0),
-        "hardware_profile": profile_clean_hardware(model, kg128, device),
+        "symbol_rotation": has_sym_rot,
+        "scramble": args.scramble,
+        "sentence_norm": round(model.sentence_norm, 4),
+        "alice_eval_batch_size": 128,
+        "tokenization_note": "Greedy autoregressive decoding, scored up to the first [SEP]; test sentences absent from the training split; WordPiece subword tokens (bert-base-uncased) with [PAD]/[CLS]/[SEP] excluded.",
     }
+    out_path = args.out_json if os.path.isabs(args.out_json) else os.path.join(ROOT_DIR, args.out_json)
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+
+    def save():
+        """Called after every section, so a late failure cannot discard earlier results."""
+        with open(out_path, "w", encoding="utf-8") as f:
+            json.dump(results, f, indent=2)
+
+    results["snr_sweeps"] = eval_snr_modes(model, kg128, modes, srcs, tokenizer, args.snr_range, args.rho_corr, device)
+    save()
+    results["whitebox_key_sensitivity_12db"] = eval_whitebox_key_sensitivity(model, srcs, tokenizer, args.rho_corr, device, snr_db=12.0)
+    save()
+    results["correlated_eve_12db"] = eval_correlated_eve_v3(model, kg128, srcs, tokenizer, args.rho_corr, device, snr_db=12.0)
+    save()
+    results["hardware_profile"] = profile_clean_hardware(model, kg128, device)
+    save()
+    results["multi_seed_12db_3p_bch_lhl"] = {}
 
     # Multi-seed 12 dB stability check across 3 seeds [42, 123, 999]
     eval_mode_ms = "3p_bch_lhl" if kg128 is not None else "zero_comm"
@@ -626,16 +720,23 @@ def main():
         }
         for j, idx in enumerate(sample_idx)
     ]
+    save()
 
     if not args.skip_posthoc_eve:
         results["posthoc_strong_eve_12db"] = eval_posthoc_strong_eve(
-            model, train_tokens, srcs, tokenizer, device, snr_db=12.0, eve_epochs=args.posthoc_epochs, train_subset_n=args.posthoc_train_n
+            model,
+            train_tokens,
+            srcs,
+            tokenizer,
+            device,
+            snr_db=12.0,
+            eve_epochs=args.posthoc_epochs,
+            train_subset_n=args.posthoc_train_n,
+            key_source=args.key_source,
+            rho_corr=args.rho_corr,
         )
 
-    out_path = args.out_json if os.path.isabs(args.out_json) else os.path.join(ROOT_DIR, args.out_json)
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(results, f, indent=2)
+    save()
     print(f"\n[Done] V3 Evaluation saved -> {out_path}")
 
 

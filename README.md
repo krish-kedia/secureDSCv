@@ -14,6 +14,10 @@ Codebase, reproducible evaluation benchmarks, and Kaggle `GPU T4 x2` retraining 
 | **`cloud/SecureDSC_V3_Kaggle.ipynb`** | Ready-to-run Kaggle `GPU T4 x2` notebook covering smoke tests, Stage 1 CSI benchmarks, matched V3 ablations, and post-hoc evaluation (see `cloud/README_V3.md`). |
 | **`results/`, `figures/`** | Verified evaluation JSONs, training logs, and camera-ready plots. |
 
+## Final Paper Material
+
+**`FINAL_RESEARCH_PAPER/`** holds the final V3 code, results, logs, and the list of errors and fixes for the research paper. Start with `FINAL_RESEARCH_PAPER/README.md`. V3 now includes a hash-derived scramble, because the learned cipher alone was broken by a key search.
+
 ## Large Checkpoints & Data Cache
 
 Per GitHub file-size limits, large `.pt` checkpoints, pre-tokenized `europarl_cache_seqlen20.pt`, and `.zip` Kaggle upload bundles are excluded via `.gitignore`. To reproduce or pack the Kaggle upload bundle locally, see `cloud/README_V3.md`.

@@ -1,0 +1,75 @@
+{
+  "model_path": "/kaggle/input/notebooks/rokum0/notebookf6ff412dac/v3_outputs/V3_BCH_PI_best.pt",
+  "snr_db": 12.0,
+  "known_plaintext": {
+    "n_targets": 64,
+    "right_key_c4": {
+      "mean": 0.962,
+      "ci95_lo": 0.9378,
+      "ci95_hi": 0.9832
+    },
+    "reused_key": {
+      "restarts": 17,
+      "exact_key_pct": 0.0,
+      "bit_match_pct": 57.47,
+      "next_message_c4": {
+        "mean": 0.9451,
+        "ci95_lo": 0.9075,
+        "ci95_hi": 0.9767
+      }
+    },
+    "per_message_key": {
+      "restarts": 16,
+      "exact_key_pct": 0.0,
+      "bit_match_pct": 55.96,
+      "right_key_c4": {
+        "mean": 0.9643,
+        "ci95_lo": 0.9407,
+        "ci95_hi": 0.9838
+      },
+      "next_message_c4": {
+        "mean": 0.0,
+        "ci95_lo": 0.0,
+        "ci95_hi": 0.0
+      }
+    }
+  },
+  "ciphertext_only_1_message": {
+    "n_keys": 16,
+    "messages_per_key": 1,
+    "guesses_per_key": 97280,
+    "restarts": 8,
+    "score_found": 0.00124,
+    "score_true_key": 0.00088,
+    "right_key_c4": {
+      "mean": 0.9625,
+      "ci95_lo": 0.9218,
+      "ci95_hi": 1.0
+    },
+    "attack_c4": {
+      "mean": 0.9015,
+      "ci95_lo": 0.7605,
+      "ci95_hi": 0.99
+    },
+    "sentences_c4_above_0.5_pct": 93.75
+  },
+  "ciphertext_only_4_messages": {
+    "n_keys": 16,
+    "messages_per_key": 4,
+    "guesses_per_key": 24320,
+    "restarts": 2,
+    "score_found": 0.00701,
+    "score_true_key": 0.00131,
+    "right_key_c4": {
+      "mean": 0.9449,
+      "ci95_lo": 0.9154,
+      "ci95_hi": 0.9715
+    },
+    "attack_c4": {
+      "mean": 0.4051,
+      "ci95_lo": 0.2957,
+      "ci95_hi": 0.5197
+    },
+    "sentences_c4_above_0.5_pct": 43.75
+  }
+}

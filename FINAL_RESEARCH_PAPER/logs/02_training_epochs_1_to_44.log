@@ -1,0 +1,201 @@
+9.2s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.2s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.2s 3 0.00s - to python to disable frozen modules.
+9.2s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.9s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.9s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.9s 7 0.00s - to python to disable frozen modules.
+9.9s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+19.9s 9 PyTorch: 2.11.0+cu130 | CUDA: True | GPUs: 2
+19.9s 10 GPU 0: Tesla T4
+19.9s 11 GPU 1: Tesla T4
+20.4s 12 Detected BUNDLE_ROOT: /kaggle/input/datasets/rokum0/securedscv-rokum-1
+21.0s 13 Ready. CACHE_PATH = /kaggle/input/datasets/rokum0/securedscv-rokum-1/europarl_cache_seqlen20.pt
+21.0s 14 Ready. TOK_PATH   = /kaggle/input/datasets/rokum0/securedscv-rokum-1/tokenizer
+21.0s 15 Configured Stage=v3_bch_pi | Run=V3_BCH_PI | Key=bch_lhl | Sched=pi (w=3.0)
+21.2s 16 Launching Stage 1 CSI & NIST Bench: /usr/bin/python3 -u scripts/csi_keygen_v3.py --rho_corr 0.8 --out_pt /kaggle/working/v3_outputs/csi_keygen_v3.pt --out_json /kaggle/working/v3_outputs/csi_keygen_v3_results.json
+23.5s 17 [Stage 1 V3] Device=cuda | Correlated CSI rho_corr=0.8
+23.7s 18 [Stage 1 V3] Device=cuda | Correlated CSI rho_corr=0.8
+72.2s 19 [i.i.d. RawSign] rho=0.00 | 12dB BitKAR=89.01% | Ex64=0.00% | Unique10k=100.00% | ByteMinH=7.51/8 | NIST=13/13
+72.4s 20 [i.i.d. RawSign] rho=0.00 | 12dB BitKAR=89.01% | Ex64=0.00% | Unique10k=100.00% | ByteMinH=7.51/8 | NIST=13/13
+81.2s 21 [i.i.d. V3_Odd_64] rho=0.00 | 12dB BitKAR=89.08% | Ex64=0.00% | Unique10k=100.00% | ByteMinH=7.48/8 | NIST=13/13
+81.4s 22 [i.i.d. V3_Odd_64] rho=0.00 | 12dB BitKAR=89.08% | Ex64=0.00% | Unique10k=100.00% | ByteMinH=7.48/8 | NIST=13/13
+89.0s 23 [Corr RawSign] rho=0.80 | 12dB BitKAR=89.05% | Ex64=0.05% | Unique10k=100.00% | ByteMinH=2.99/8 | NIST=2/13
+89.2s 24 [Corr RawSign] rho=0.80 | 12dB BitKAR=89.05% | Ex64=0.05% | Unique10k=100.00% | ByteMinH=2.99/8 | NIST=2/13
+97.9s 25 [Corr OrthonormalKLT] rho=0.80 | 12dB BitKAR=87.60% | Ex64=0.05% | Unique10k=100.00% | ByteMinH=7.45/8 | NIST=13/13
+98.1s 26 [Corr OrthonormalKLT] rho=0.80 | 12dB BitKAR=87.60% | Ex64=0.05% | Unique10k=100.00% | ByteMinH=7.45/8 | NIST=13/13
+106.6s 27 [Corr WhitenedPCA] rho=0.80 | 12dB BitKAR=78.45% | Ex64=0.00% | Unique10k=100.00% | ByteMinH=7.12/8 | NIST=8/13
+106.8s 28 [Corr WhitenedPCA] rho=0.80 | 12dB BitKAR=78.45% | Ex64=0.00% | Unique10k=100.00% | ByteMinH=7.12/8 | NIST=8/13
+115.4s 29 [Corr V3_Odd_64] rho=0.80 | 12dB BitKAR=92.53% | Ex64=0.50% | Unique10k=100.00% | ByteMinH=7.24/8 | NIST=10/13
+115.6s 30 [Corr V3_Odd_64] rho=0.80 | 12dB BitKAR=92.53% | Ex64=0.50% | Unique10k=100.00% | ByteMinH=7.24/8 | NIST=10/13
+118.4s 31 [Entropy] Upper bound on 128 raw bits per probe: {'iid': 128.0, 'corr': 87.7}
+118.6s 32 [Entropy] Upper bound on 128 raw bits per probe: {'iid': 128.0, 'corr': 87.7}
+136.6s 33 [Corr 1P_BCH] 12dB Ex64=100.00% | 6dB Ex64=78.20% | NIST=13/13
+136.9s 34 [Corr 1P_BCH] 12dB Ex64=100.00% | 6dB Ex64=78.20% | NIST=13/13
+151.3s 35 [Corr 2P_BCH] 12dB Ex64=100.00% | 6dB Ex64=100.00% | NIST=13/13
+151.5s 36 [Corr 2P_BCH] 12dB Ex64=100.00% | 6dB Ex64=100.00% | NIST=13/13
+174.0s 37 [Corr 3P_BCH_LHL] 12dB Ex64=100.00% | 6dB Ex64=99.50% | NIST=13/13
+174.0s 38 
+174.0s 39 === ML Key-Prediction Attacker (50k/10k, Correlated CSI + Public Masks/Syndromes) ===
+174.2s 40 [Corr 3P_BCH_LHL] 12dB Ex64=100.00% | 6dB Ex64=99.50% | NIST=13/13
+174.2s 41 
+174.2s 42 === ML Key-Prediction Attacker (50k/10k, Correlated CSI + Public Masks/Syndromes) ===
+281.4s 43 V3_Odd_64_corr          : bit_acc=50.06%, exact=0.0%, bits>55%=0
+281.4s 44 1P_BCH_AllPublic        : bit_acc=50.03%, exact=0.0%, bits>55%=0
+281.4s 45 3P_BCH_LHL_AllPublic    : bit_acc=49.9%, exact=0.0%, bits>55%=0
+281.4s 46 
+281.4s 47 [Done] Stage 1 V3 saved -> /kaggle/working/v3_outputs/csi_keygen_v3.pt, /kaggle/working/v3_outputs/csi_keygen_v3_results.json (257.85s)
+281.6s 48 V3_Odd_64_corr          : bit_acc=50.06%, exact=0.0%, bits>55%=0
+281.6s 49 1P_BCH_AllPublic        : bit_acc=50.03%, exact=0.0%, bits>55%=0
+281.6s 50 3P_BCH_LHL_AllPublic    : bit_acc=49.9%, exact=0.0%, bits>55%=0
+281.6s 51 
+281.6s 52 [Done] Stage 1 V3 saved -> /kaggle/working/v3_outputs/csi_keygen_v3.pt, /kaggle/working/v3_outputs/csi_keygen_v3_results.json (257.85s)
+285.7s 53 Launching V3 Training: /usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 scripts/train_securedsc_v3.py --run_name V3_BCH_PI --key_source bch_lhl --scheduler_mode pi --fixed_w 3.0 --rho_corr 0.8 --epochs 50 --batch_size 1024 --micro_batch 256 --eval_every 10 --cache_path /kaggle/input/datasets/rokum0/securedscv-rokum-1/europarl_cache_seqlen20.pt --keygen_ckpt /kaggle/working/v3_outputs/csi_keygen_v3.pt --keygen_json /kaggle/working/v3_outputs/csi_keygen_v3_results.json --out_dir /kaggle/working/v3_outputs --train_snrs 9 12 15 --max_hours 6.5 --tokenizer_path /kaggle/input/datasets/rokum0/securedscv-rokum-1/tokenizer
+287.3s 54 
+287.3s 55 *****************************************
+287.3s 56 Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+287.3s 57 *****************************************
+287.5s 58 
+287.5s 59 *****************************************
+287.5s 60 Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+287.5s 61 *****************************************
+287.5s 62 
+287.5s 63 
+287.5s 64 *****************************************
+287.5s 65 Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+287.5s 66 *****************************************
+316.6s 67 [V3 Setup] Run=V3_BCH_PI | GPUs=2 | AMP=torch.float16 | Epochs=50 | GlobalBS=1024 | KeySrc=bch_lhl | Sched=pi(w=3.0) | CSI=corr_ofdm(rho=0.8) | Tok=/kaggle/input/datasets/rokum0/securedscv-rokum-1/tokenizer
+316.6s 68 [BCH Rates] {0.0: 0.025, 3.0: 0.627, 6.0: 0.995, 9.0: 1.0, 12.0: 1.0, 15.0: 1.0}
+316.8s 69 [V3 Setup] Run=V3_BCH_PI | GPUs=2 | AMP=torch.float16 | Epochs=50 | GlobalBS=1024 | KeySrc=bch_lhl | Sched=pi(w=3.0) | CSI=corr_ofdm(rho=0.8) | Tok=/kaggle/input/datasets/rokum0/securedscv-rokum-1/tokenizer
+316.8s 70 [BCH Rates] {0.0: 0.025, 3.0: 0.627, 6.0: 0.995, 9.0: 1.0, 12.0: 1.0, 15.0: 1.0}
+316.9s 71 [Init] Loaded keygen 'kg_corr_64' <- /kaggle/working/v3_outputs/csi_keygen_v3.pt
+317.1s 72 [Init] Loaded keygen 'kg_corr_64' <- /kaggle/working/v3_outputs/csi_keygen_v3.pt
+317.7s 73 /usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+317.7s 74 return func(*args, **kwargs)
+317.7s 75 
+317.7s 76 Ep |   L_Bob |    L_Wk |   L_Eve |    Gap |  TauE | W_adv |       LR |    Sec
+317.7s 77 ------------------------------------------------------------------------------
+317.9s 78 /usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+317.9s 79 return func(*args, **kwargs)
+317.9s 80 
+317.9s 81 /usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+317.9s 82 return func(*args, **kwargs)
+317.9s 83 
+317.9s 84 Ep |   L_Bob |    L_Wk |   L_Eve |    Gap |  TauE | W_adv |       LR |    Sec
+317.9s 85 ------------------------------------------------------------------------------
+728.9s 86 1 |  6.7296 |  6.8770 |  8.3564 |  1.627 |  9.78 |  1.66 | 4.00e-05 |  411.2
+729.1s 87 1 |  6.7296 |  6.8770 |  8.3564 |  1.627 |  9.78 |  1.66 | 4.00e-05 |  411.2
+1139.9s 88 2 |  4.6545 |  6.0088 |  5.6697 |  1.015 |  9.36 |  3.00 | 2.20e-04 |  410.5
+1140.1s 89 2 |  4.6545 |  6.0088 |  5.6697 |  1.015 |  9.36 |  3.00 | 2.20e-04 |  410.5
+1550.9s 90 3 |  3.8346 |  6.4239 |  4.9326 |  1.098 |  8.87 |  3.00 | 4.00e-04 |  410.6
+1551.1s 91 3 |  3.8346 |  6.4239 |  4.9326 |  1.098 |  8.87 |  3.00 | 4.00e-04 |  410.6
+1962.0s 92 4 |  3.0167 |  6.8412 |  4.6164 |  1.600 |  8.31 |  3.00 | 4.00e-04 |  410.6
+1962.2s 93 4 |  3.0167 |  6.8412 |  4.6164 |  1.600 |  8.31 |  3.00 | 4.00e-04 |  410.6
+2493.8s 94 5 |  2.3031 |  9.0296 |  4.3944 |  2.091 |  7.72 |  3.00 | 3.98e-04 |  531.3
+2494.0s 95 5 |  2.3031 |  9.0296 |  4.3944 |  2.091 |  7.72 |  3.00 | 3.98e-04 |  531.3
+3024.9s 96 6 |  1.9296 | 10.7333 |  4.2291 |  2.300 |  7.17 |  3.00 | 3.97e-04 |  530.6
+3025.1s 97 6 |  1.9296 | 10.7333 |  4.2291 |  2.300 |  7.17 |  3.00 | 3.97e-04 |  530.6
+3556.2s 98 7 |  1.6551 | 11.5826 |  4.1310 |  2.476 |  6.68 |  3.00 | 3.94e-04 |  530.9
+3556.4s 99 7 |  1.6551 | 11.5826 |  4.1310 |  2.476 |  6.68 |  3.00 | 3.94e-04 |  530.9
+4087.6s 100 8 |  1.4394 | 12.3017 |  4.0659 |  2.627 |  6.24 |  3.00 | 3.90e-04 |  530.9
+4087.8s 101 8 |  1.4394 | 12.3017 |  4.0659 |  2.627 |  6.24 |  3.00 | 3.90e-04 |  530.9
+4618.8s 102 9 |  1.2683 | 12.8695 |  4.0141 |  2.746 |  5.86 |  3.00 | 3.86e-04 |  530.7
+4619.0s 103 9 |  1.2683 | 12.8695 |  4.0141 |  2.746 |  5.86 |  3.00 | 3.86e-04 |  530.7
+5150.8s 104 10 |  1.1315 | 13.1288 |  3.9747 |  2.843 |  5.52 |  3.00 | 3.81e-04 |  531.5
+5151.0s 105 10 |  1.1315 | 13.1288 |  3.9747 |  2.843 |  5.52 |  3.00 | 3.81e-04 |  531.5
+5151.3s 106 [Val @ 12dB] {'val_bob_ce': 0.5421, 'val_wk_ce': 12.9539, 'val_eve_ce': 3.7608, 'val_bob_1g': 0.9161, 'val_bob_c4': 0.7054, 'val_wk_c4': 0.0021, 'val_eve_c4': 0.0}
+5151.4s 107 [Best] Saved -> /kaggle/working/v3_outputs/V3_BCH_PI_best.pt (score=0.7054)
+5151.5s 108 [Val @ 12dB] {'val_bob_ce': 0.5421, 'val_wk_ce': 12.9539, 'val_eve_ce': 3.7608, 'val_bob_1g': 0.9161, 'val_bob_c4': 0.7054, 'val_wk_c4': 0.0021, 'val_eve_c4': 0.0}
+5151.5s 109 [Best] Saved -> /kaggle/working/v3_outputs/V3_BCH_PI_best.pt (score=0.7054)
+5685.1s 110 11 |  1.0212 | 13.3869 |  3.9432 |  2.922 |  5.23 |  3.00 | 3.76e-04 |  533.2
+5685.3s 111 11 |  1.0212 | 13.3869 |  3.9432 |  2.922 |  5.23 |  3.00 | 3.76e-04 |  533.2
+6218.8s 112 12 |  0.9290 | 13.4336 |  3.9183 |  2.989 |  4.98 |  3.00 | 3.70e-04 |  533.3
+6219.0s 113 12 |  0.9290 | 13.4336 |  3.9183 |  2.989 |  4.98 |  3.00 | 3.70e-04 |  533.3
+6751.0s 114 13 |  0.8514 | 13.6547 |  3.8942 |  3.043 |  4.76 |  3.00 | 3.63e-04 |  531.7
+6751.2s 115 13 |  0.8514 | 13.6547 |  3.8942 |  3.043 |  4.76 |  3.00 | 3.63e-04 |  531.7
+7283.1s 116 14 |  0.7844 | 13.7062 |  3.8775 |  3.093 |  4.58 |  3.00 | 3.55e-04 |  531.6
+7283.3s 117 14 |  0.7844 | 13.7062 |  3.8775 |  3.093 |  4.58 |  3.00 | 3.55e-04 |  531.6
+7814.9s 118 15 |  0.7290 | 13.8258 |  3.8603 |  3.131 |  4.42 |  3.00 | 3.47e-04 |  531.4
+7815.1s 119 15 |  0.7290 | 13.8258 |  3.8603 |  3.131 |  4.42 |  3.00 | 3.47e-04 |  531.4
+8346.7s 120 16 |  0.6774 | 14.0145 |  3.8405 |  3.163 |  4.28 |  3.00 | 3.39e-04 |  531.3
+8346.9s 121 16 |  0.6774 | 14.0145 |  3.8405 |  3.163 |  4.28 |  3.00 | 3.39e-04 |  531.3
+8878.2s 122 17 |  0.6339 | 14.0507 |  3.8296 |  3.196 |  4.16 |  3.00 | 3.30e-04 |  531.1
+8878.4s 123 17 |  0.6339 | 14.0507 |  3.8296 |  3.196 |  4.16 |  3.00 | 3.30e-04 |  531.1
+9409.9s 124 18 |  0.5962 | 13.9397 |  3.8171 |  3.221 |  4.06 |  3.00 | 3.20e-04 |  531.2
+9410.1s 125 18 |  0.5962 | 13.9397 |  3.8171 |  3.221 |  4.06 |  3.00 | 3.20e-04 |  531.2
+9941.1s 126 19 |  0.5619 | 13.9533 |  3.8085 |  3.247 |  3.97 |  3.00 | 3.10e-04 |  530.7
+9941.3s 127 19 |  0.5619 | 13.9533 |  3.8085 |  3.247 |  3.97 |  3.00 | 3.10e-04 |  530.7
+10472.4s 128 20 |  0.5367 | 14.0265 |  3.7961 |  3.259 |  3.89 |  3.00 | 3.00e-04 |  530.8
+10472.6s 129 20 |  0.5367 | 14.0265 |  3.7961 |  3.259 |  3.89 |  3.00 | 3.00e-04 |  530.8
+10472.9s 130 [Val @ 12dB] {'val_bob_ce': 0.2184, 'val_wk_ce': 13.4853, 'val_eve_ce': 3.6071, 'val_bob_1g': 0.9658, 'val_bob_c4': 0.8869, 'val_wk_c4': 0.0051, 'val_eve_c4': 0.0}
+10473.0s 131 [Best] Saved -> /kaggle/working/v3_outputs/V3_BCH_PI_best.pt (score=0.8869)
+10473.1s 132 [Val @ 12dB] {'val_bob_ce': 0.2184, 'val_wk_ce': 13.4853, 'val_eve_ce': 3.6071, 'val_bob_1g': 0.9658, 'val_bob_c4': 0.8869, 'val_wk_c4': 0.0051, 'val_eve_c4': 0.0}
+10473.1s 133 [Best] Saved -> /kaggle/working/v3_outputs/V3_BCH_PI_best.pt (score=0.8869)
+11004.3s 134 21 |  0.5099 | 14.0007 |  3.7853 |  3.275 |  3.83 |  3.00 | 2.89e-04 |  530.8
+11004.5s 135 21 |  0.5099 | 14.0007 |  3.7853 |  3.275 |  3.83 |  3.00 | 2.89e-04 |  530.8
+11535.2s 136 22 |  0.4810 | 14.1520 |  3.7778 |  3.297 |  3.77 |  3.00 | 2.78e-04 |  530.5
+11535.4s 137 22 |  0.4810 | 14.1520 |  3.7778 |  3.297 |  3.77 |  3.00 | 2.78e-04 |  530.5
+12065.9s 138 23 |  0.4534 | 14.1062 |  3.7667 |  3.313 |  3.71 |  3.00 | 2.67e-04 |  530.2
+12066.2s 139 23 |  0.4534 | 14.1062 |  3.7667 |  3.313 |  3.71 |  3.00 | 2.67e-04 |  530.2
+12596.6s 140 24 |  0.4241 | 14.1579 |  3.7511 |  3.327 |  3.67 |  3.00 | 2.55e-04 |  530.2
+12596.8s 141 24 |  0.4241 | 14.1579 |  3.7511 |  3.327 |  3.67 |  3.00 | 2.55e-04 |  530.2
+13127.1s 142 25 |  0.3978 | 14.3574 |  3.7293 |  3.331 |  3.62 |  2.99 | 2.43e-04 |  530.1
+13127.3s 143 25 |  0.3978 | 14.3574 |  3.7293 |  3.331 |  3.62 |  2.99 | 2.43e-04 |  530.1
+13657.2s 144 26 |  0.3751 | 14.4045 |  3.7016 |  3.327 |  3.58 |  2.98 | 2.32e-04 |  529.6
+13657.4s 145 26 |  0.3751 | 14.4045 |  3.7016 |  3.327 |  3.58 |  2.98 | 2.32e-04 |  529.6
+14187.2s 146 27 |  0.3558 | 14.1846 |  3.6716 |  3.316 |  3.55 |  2.97 | 2.20e-04 |  529.5
+14187.4s 147 27 |  0.3558 | 14.1846 |  3.6716 |  3.316 |  3.55 |  2.97 | 2.20e-04 |  529.5
+14717.3s 148 28 |  0.3375 | 13.9835 |  3.6419 |  3.304 |  3.52 |  2.96 | 2.08e-04 |  529.7
+14717.5s 149 28 |  0.3375 | 13.9835 |  3.6419 |  3.304 |  3.52 |  2.96 | 2.08e-04 |  529.7
+15247.6s 150 29 |  0.3239 | 13.5337 |  3.6142 |  3.290 |  3.49 |  2.95 | 1.97e-04 |  529.8
+15247.8s 151 29 |  0.3239 | 13.5337 |  3.6142 |  3.290 |  3.49 |  2.95 | 1.97e-04 |  529.8
+15778.9s 152 30 |  0.3075 | 13.4825 |  3.5909 |  3.283 |  3.46 |  2.94 | 1.85e-04 |  530.8
+15779.1s 153 30 |  0.3075 | 13.4825 |  3.5909 |  3.283 |  3.46 |  2.94 | 1.85e-04 |  530.8
+15779.3s 154 [Val @ 12dB] {'val_bob_ce': 0.0842, 'val_wk_ce': 13.3858, 'val_eve_ce': 3.4058, 'val_bob_1g': 0.9896, 'val_bob_c4': 0.9499, 'val_wk_c4': 0.0176, 'val_eve_c4': 0.0021}
+15779.5s 155 [Best] Saved -> /kaggle/working/v3_outputs/V3_BCH_PI_best.pt (score=0.9499)
+15779.5s 156 [Val @ 12dB] {'val_bob_ce': 0.0842, 'val_wk_ce': 13.3858, 'val_eve_ce': 3.4058, 'val_bob_1g': 0.9896, 'val_bob_c4': 0.9499, 'val_wk_c4': 0.0176, 'val_eve_c4': 0.0021}
+15779.5s 157 [Best] Saved -> /kaggle/working/v3_outputs/V3_BCH_PI_best.pt (score=0.9499)
+16310.7s 158 31 |  0.2965 | 13.3840 |  3.5700 |  3.273 |  3.45 |  2.93 | 1.73e-04 |  530.7
+16310.9s 159 31 |  0.2965 | 13.3840 |  3.5700 |  3.273 |  3.45 |  2.93 | 1.73e-04 |  530.7
+16841.7s 160 32 |  0.2846 | 13.6340 |  3.5577 |  3.273 |  3.45 |  2.92 | 1.62e-04 |  530.5
+16841.9s 161 32 |  0.2846 | 13.6340 |  3.5577 |  3.273 |  3.45 |  2.92 | 1.62e-04 |  530.5
+17372.5s 162 33 |  0.2771 | 13.4762 |  3.5572 |  3.280 |  3.45 |  2.91 | 1.51e-04 |  530.4
+17372.7s 163 33 |  0.2771 | 13.4762 |  3.5572 |  3.280 |  3.45 |  2.91 | 1.51e-04 |  530.4
+17903.3s 164 34 |  0.2695 | 13.5029 |  3.5580 |  3.289 |  3.45 |  2.90 | 1.40e-04 |  530.3
+17903.5s 165 34 |  0.2695 | 13.5029 |  3.5580 |  3.289 |  3.45 |  2.90 | 1.40e-04 |  530.3
+18434.0s 166 35 |  0.2611 | 13.4900 |  3.5541 |  3.293 |  3.45 |  2.90 | 1.30e-04 |  530.3
+18434.2s 167 35 |  0.2611 | 13.4900 |  3.5541 |  3.293 |  3.45 |  2.90 | 1.30e-04 |  530.3
+18964.6s 168 36 |  0.2555 | 13.4555 |  3.5534 |  3.298 |  3.45 |  2.89 | 1.20e-04 |  530.2
+18964.8s 169 36 |  0.2555 | 13.4555 |  3.5534 |  3.298 |  3.45 |  2.89 | 1.20e-04 |  530.2
+19495.2s 170 37 |  0.2496 | 13.4016 |  3.5541 |  3.305 |  3.45 |  2.89 | 1.10e-04 |  530.1
+19495.4s 171 37 |  0.2496 | 13.4016 |  3.5541 |  3.305 |  3.45 |  2.89 | 1.10e-04 |  530.1
+20026.2s 172 38 |  0.2445 | 13.5799 |  3.5541 |  3.310 |  3.45 |  2.88 | 1.01e-04 |  530.5
+20026.4s 173 38 |  0.2445 | 13.5799 |  3.5541 |  3.310 |  3.45 |  2.88 | 1.01e-04 |  530.5
+20560.6s 174 39 |  0.2384 | 13.7173 |  3.5523 |  3.314 |  3.45 |  2.88 | 9.27e-05 |  534.0
+20560.8s 175 39 |  0.2384 | 13.7173 |  3.5523 |  3.314 |  3.45 |  2.88 | 9.27e-05 |  534.0
+21094.8s 176 40 |  0.2346 | 13.7232 |  3.5512 |  3.317 |  3.45 |  2.87 | 8.47e-05 |  533.7
+21095.0s 177 40 |  0.2346 | 13.7232 |  3.5512 |  3.317 |  3.45 |  2.87 | 8.47e-05 |  533.7
+21095.3s 178 [Val @ 12dB] {'val_bob_ce': 0.0688, 'val_wk_ce': 13.3375, 'val_eve_ce': 3.3373, 'val_bob_1g': 0.9924, 'val_bob_c4': 0.9637, 'val_wk_c4': 0.0, 'val_eve_c4': 0.0032}
+21095.4s 179 [Best] Saved -> /kaggle/working/v3_outputs/V3_BCH_PI_best.pt (score=0.9637)
+21095.5s 180 [Val @ 12dB] {'val_bob_ce': 0.0688, 'val_wk_ce': 13.3375, 'val_eve_ce': 3.3373, 'val_bob_1g': 0.9924, 'val_bob_c4': 0.9637, 'val_wk_c4': 0.0, 'val_eve_c4': 0.0032}
+21095.5s 181 [Best] Saved -> /kaggle/working/v3_outputs/V3_BCH_PI_best.pt (score=0.9637)
+21630.1s 182 41 |  0.2309 | 13.5341 |  3.5522 |  3.321 |  3.45 |  2.86 | 7.72e-05 |  534.2
+21630.3s 183 41 |  0.2309 | 13.5341 |  3.5522 |  3.321 |  3.45 |  2.86 | 7.72e-05 |  534.2
+22165.2s 184 42 |  0.2272 | 13.5156 |  3.5512 |  3.324 |  3.45 |  2.86 | 7.03e-05 |  534.6
+22165.4s 185 42 |  0.2272 | 13.5156 |  3.5512 |  3.324 |  3.45 |  2.86 | 7.03e-05 |  534.6
+22699.2s 186 43 |  0.2233 | 13.5070 |  3.5502 |  3.327 |  3.45 |  2.85 | 6.41e-05 |  533.5
+22699.4s 187 43 |  0.2233 | 13.5070 |  3.5502 |  3.327 |  3.45 |  2.85 | 6.41e-05 |  533.5
+23231.6s 188 44 |  0.2210 | 13.5830 |  3.5499 |  3.329 |  3.45 |  2.85 | 5.86e-05 |  532.0
+23231.8s 189 44 |  0.2210 | 13.5830 |  3.5499 |  3.329 |  3.45 |  2.85 | 5.86e-05 |  532.0
+23232.1s 190 [Time budget] Stopped after epoch 44/50. Re-run with --resume to continue.
+23232.3s 191 [Time budget] Stopped after epoch 44/50. Re-run with --resume to continue.
+23234.5s 192 TRAINING NOT FINISHED: evaluation skipped. Save this output, attach it as input, and run the same stage again to resume.
+23251.3s 193 Downloadable V3 archive -> /kaggle/working/v3_outputs.zip
+23254.4s 194 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+23254.4s 195 cells[i][c] = re.sub('\\\\\|', '|', cell)
+23254.6s 196 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+23254.6s 197 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+23255.4s 198 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+23255.5s 199 [NbConvertApp] Writing 27369 bytes to __notebook__.ipynb
+23258.2s 200 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+23258.7s 201 [NbConvertApp] Writing 338480 bytes to __results__.html

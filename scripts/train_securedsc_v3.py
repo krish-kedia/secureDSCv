@@ -43,6 +43,7 @@ from scripts.csi_keygen_v3 import simulate_csi_torch
 from scripts.model_v2 import cumulative_bleu4, load_bert_tokenizer
 from scripts.model_v3 import SecureDSCV3, sample_wrong_keys_mixed
 from scripts.refine_csi_keygen import CSIKeyGeneratorV2Odd
+from scripts.v3_common import strip_after_sep, val_test_split
 from scripts.train_securedsc_v2 import (
     build_warmup_cosine_scheduler,
     cross_entropy_loss,
@@ -63,6 +64,7 @@ def load_bch_rate_table(keygen_json_path: str, key_source: str) -> dict:
     fallback = DEFAULT_BCH_EXACT_RATES.get(key_source, DEFAULT_BCH_EXACT_RATES["bch_lhl"])
     resolved = keygen_json_path if os.path.isabs(keygen_json_path) else os.path.join(ROOT_DIR, keygen_json_path)
     if not os.path.exists(resolved):
+        print(f"[Warn] {resolved} not found: using hard-coded default BCH rates, NOT measured ones.")
         return {float(k): float(v) for k, v in fallback.items()}
     try:
         with open(resolved, "r", encoding="utf-8") as f:
@@ -72,8 +74,9 @@ def load_bch_rate_table(keygen_json_path: str, key_source: str) -> dict:
         entry = rec.get(mode_map.get(key_source, "3P_BCH_LHL"), {}).get("snr_sweep_2000", {})
         if entry:
             return {float(k): float(v["exact_pct"]) / 100.0 for k, v in entry.items()}
-    except Exception:
-        pass
+    except (ValueError, KeyError, TypeError) as exc:
+        print(f"[Warn] Could not parse {resolved}: {exc!r}")
+    print("[Warn] Using hard-coded default BCH rates, NOT measured ones.")
     return {float(k): float(v) for k, v in fallback.items()}
 
 
@@ -90,8 +93,21 @@ def interpolate_rate(rate_dict: dict, snr_db: float) -> float:
     return 1.0
 
 
-def generate_batch_keys(model, h_alice, h_bob, snr_db: float, key_source: str, bch_rates: dict):
-    """Produces (key_a, key_b) in {-1, +1}^64 according to key_source."""
+def per_sentence_ce(logits, targets):
+    """Mean CE per sentence over non-PAD targets, shape (B,)."""
+    nll = -logits.float().gather(-1, targets.unsqueeze(-1)).squeeze(-1)
+    keep = (targets != 0).float()
+    return (nll * keep).sum(dim=1) / keep.sum(dim=1).clamp_min(1.0)
+
+
+def generate_batch_keys(model, h_alice, h_bob, snr_db: float, key_source: str, bch_rates: dict, training: bool = False):
+    """
+    Produces (key_a, key_b) in {-1, +1}^64 according to key_source.
+
+    training=True returns matched keys for reconciled modes: a failed reconciliation is a
+    discarded session, never a training target. Teaching Bob to decode with a random key is
+    what made V2 ignore the key.
+    """
     B = h_alice.size(0)
     dev = h_alice.device
     if key_source == "ideal":
@@ -108,7 +124,7 @@ def generate_batch_keys(model, h_alice, h_bob, snr_db: float, key_source: str, b
     with torch.no_grad():
         ka = torch.sign(torch.randn(B, model.key_dim, device=dev))
         ka = torch.where(ka == 0, torch.ones_like(ka), ka)
-        if p_exact >= 0.9999:
+        if training or p_exact >= 0.9999:
             return ka, ka.clone()
         keep = (torch.rand(B, 1, device=dev) < p_exact).float()
         rand_b = torch.sign(torch.randn_like(ka))
@@ -120,21 +136,35 @@ def generate_batch_keys(model, h_alice, h_bob, snr_db: float, key_source: str, b
 def sync_gradients_ddp(params, world_size: int):
     if world_size <= 1:
         return
+    grads = []
     for p in params:
         if p.grad is None:
             p.grad = torch.zeros_like(p.data)
-        dist.all_reduce(p.grad, op=dist.ReduceOp.SUM)
-        p.grad.div_(float(world_size))
+        grads.append(p.grad)
+    if not grads:
+        return
+    try:
+        from torch._utils import _flatten_dense_tensors, _unflatten_dense_tensors
+
+        flat = _flatten_dense_tensors(grads)
+        dist.all_reduce(flat, op=dist.ReduceOp.SUM)
+        flat.div_(float(world_size))
+        for g, synced in zip(grads, _unflatten_dense_tensors(flat, grads)):
+            g.copy_(synced)
+    except Exception:
+        for g in grads:
+            dist.all_reduce(g, op=dist.ReduceOp.SUM)
+            g.div_(float(world_size))
 
 
 @torch.no_grad()
-def quick_validate_v3(model, test_tokens, tokenizer, snr_db: float, key_source: str, rho_corr: float, bch_rates: dict, device: torch.device, max_sents: int = 64):
+def quick_validate_v3(model, val_tokens, tokenizer, snr_db: float, key_source: str, rho_corr: float, bch_rates: dict, device: torch.device, max_sents: int = 64):
     """Validates right-key Bob, white-box wrong-key Bob, and Eve at 12 dB."""
     model.eval()
-    subset = test_tokens[:max_sents].to(device)
+    subset = val_tokens[:max_sents].to(device)
     ha, hb, _ = simulate_csi_torch(subset.size(0), csi_dim=64, snr_db=snr_db, rho_corr=rho_corr, device=device)
     ka, kb = generate_batch_keys(model, ha, hb, snr_db, key_source, bch_rates)
-    kw = sample_wrong_keys_mixed(ka, near_flip_prob=0.5)
+    kw = sample_wrong_keys_mixed(ka, near_flip_prob=0.0 if key_source == "zero_comm" else 0.5)
 
     bob_log, eve_log, y_hat, y_bar = model.forward_with_keys(subset, subset[:, :-1], ka, kb, snr_db=snr_db)
     wk_log = model.forward_bob_with_key(y_hat, kw, subset[:, :-1])
@@ -157,6 +187,7 @@ def quick_validate_v3(model, test_tokens, tokenizer, snr_db: float, key_source: 
         eve_tok = model.autoregressive_decode_eve(ye_cat, max_len=subset.size(1), sos_token=sos)
 
         b_c4, w_c4, e_c4, b_1g = [], [], [], []
+        bob_tok, wk_tok, eve_tok = [strip_after_sep(t, tokenizer.sep_token_id) for t in (bob_tok, wk_tok, eve_tok)]
         for i in range(subset.size(0)):
             rw = [w for w in tokenizer.convert_ids_to_tokens(subset[i].tolist()) if w not in special]
             if not rw:
@@ -203,13 +234,8 @@ def train(args):
 
     cache_path = args.cache_path if os.path.isabs(args.cache_path) else os.path.join(ROOT_DIR, args.cache_path)
     all_ids = torch.load(cache_path, map_location="cpu", weights_only=True)
-    train_size = int(0.9 * len(all_ids))
-    test_size = len(all_ids) - train_size
-    train_sub, test_sub = torch.utils.data.random_split(
-        range(len(all_ids)), [train_size, test_size], generator=torch.Generator().manual_seed(42)
-    )
-    train_tokens = all_ids[train_sub.indices].contiguous()
-    test_tokens = all_ids[test_sub.indices].contiguous()
+    # Checkpoint selection uses sentences disjoint from the reported test set.
+    train_tokens, val_tokens = val_test_split(all_ids, args.val_sentences)
     del all_ids
 
     if device.type == "cuda" and torch.cuda.get_device_properties(device).total_memory >= int(8e9):
@@ -239,9 +265,11 @@ def train(args):
         target_gap=args.target_gap,
         eve_floor=args.eve_floor,
         fixed_w=args.fixed_w,
+        symbol_rotation=not args.no_symbol_rotation,
     ).to(device)
 
     # Load frozen pre-trained keygen checkpoint
+    kg_loaded = False
     if args.keygen_ckpt:
         kg_path = args.keygen_ckpt if os.path.isabs(args.keygen_ckpt) else os.path.join(ROOT_DIR, args.keygen_ckpt)
         if os.path.exists(kg_path):
@@ -249,8 +277,15 @@ def train(args):
             kg_key = "kg_iid_64" if args.channel_mode == "iid" and "kg_iid_64" in bundle else ("kg_corr_64" if "kg_corr_64" in bundle else "kg_odd_64")
             if kg_key in bundle:
                 model.csi_key_gen.load_state_dict(bundle[kg_key])
+                kg_loaded = True
                 if is_master:
                     print(f"[Init] Loaded keygen '{kg_key}' <- {kg_path}")
+
+    if not kg_loaded:
+        if args.key_source == "zero_comm" and not args.smoke_test:
+            raise FileNotFoundError(f"key_source=zero_comm needs a trained keygen; none loaded from '{args.keygen_ckpt}'. Run Stage 1 first.")
+        if is_master:
+            print("[Warn] No trained keygen loaded; csi_key_gen is random (zero_comm evaluation will be meaningless).")
 
     for p in model.csi_key_gen.parameters():
         p.requires_grad = False
@@ -274,6 +309,8 @@ def train(args):
     scaler_ab = make_grad_scaler(device, enabled=use_scaler)
     scaler_eve = make_grad_scaler(device, enabled=use_scaler)
 
+    if args.smoke_test and not args.run_name.endswith("SmokeTest"):
+        args.run_name += "_SmokeTest"  # never let an 8-step run be picked up by --resume
     out_dir = args.out_dir if os.path.isabs(args.out_dir) else os.path.join(ROOT_DIR, args.out_dir)
     if is_master:
         os.makedirs(out_dir, exist_ok=True)
@@ -338,6 +375,8 @@ def train(args):
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
 
+    t_run = time.perf_counter()
+    last_epoch = start_epoch - 1
     for epoch in range(start_epoch, end_epoch + 1):
         t_ep = time.perf_counter()
         model.train()
@@ -348,7 +387,7 @@ def train(args):
         g_ep = torch.Generator().manual_seed(args.seed * 1000 + epoch)
         perm = torch.randperm(n_train, generator=g_ep).to(train_tokens.device)
 
-        use_3phase = epoch > args.phase0_epochs
+        use_2phase = epoch > args.phase0_epochs
         for step_idx in range(steps_per_epoch):
             base = step_idx * (per_gpu_bs * world_size) + rank * per_gpu_bs
             batch = train_tokens[perm[base : base + per_gpu_bs]]
@@ -360,7 +399,7 @@ def train(args):
             snr_db = args.train_snrs[step_idx % len(args.train_snrs)]
 
             ha, hb, _ = simulate_csi_torch(B, csi_dim=64, snr_db=snr_db, rho_corr=rho_corr, device=device)
-            phase = (step_idx % 3) + 1 if use_3phase else (step_idx % 4)
+            phase = (2 if (step_idx % 2 == 0) else 3) if use_2phase else (step_idx % 4)
 
             if phase == 0:
                 opt_ab.zero_grad(set_to_none=True)
@@ -385,7 +424,7 @@ def train(args):
                     s1 = min(s0 + mb, B)
                     wt = (s1 - s0) / float(B)
                     sm, tm = src[s0:s1], tgt[s0:s1]
-                    ka, kb = generate_batch_keys(model, ha[s0:s1], hb[s0:s1], snr_db, args.key_source, bch_rates)
+                    ka, kb = generate_batch_keys(model, ha[s0:s1], hb[s0:s1], snr_db, args.key_source, bch_rates, training=True)
                     with make_autocast(device, amp_dtype):
                         feat = model.sem_encoder(sm)
                         cipher = model.encryptor(feat, ka, model._key_embedding(ka))
@@ -400,26 +439,31 @@ def train(args):
 
             elif phase == 2:
                 opt_ab.zero_grad(set_to_none=True)
+                for ep_p in eve_params:
+                    ep_p.requires_grad_(False)
                 b_bob = b_eve = b_wk = 0.0
+                near_p = 0.0 if args.key_source == "zero_comm" else args.wk_near_prob
                 for s0 in range(0, B, mb):
                     s1 = min(s0 + mb, B)
                     wt = (s1 - s0) / float(B)
                     sm, tm = src[s0:s1], tgt[s0:s1]
-                    ka, kb = generate_batch_keys(model, ha[s0:s1], hb[s0:s1], snr_db, args.key_source, bch_rates)
-                    kw = sample_wrong_keys_mixed(ka, near_flip_prob=args.wk_near_prob)
+                    ka, kb = generate_batch_keys(model, ha[s0:s1], hb[s0:s1], snr_db, args.key_source, bch_rates, training=True)
+                    kw = sample_wrong_keys_mixed(ka, near_flip_prob=near_p)
                     with make_autocast(device, amp_dtype):
                         bob_log, eve_log, y_hat, _ = model.forward_with_keys(sm, tm[:, :-1], ka, kb, snr_db=snr_db)
                         l_bob = cross_entropy_loss(bob_log, tm[:, 1:])
                         l_eve = cross_entropy_loss(eve_log, tm[:, 1:])
                         wk_log = model.forward_bob_with_key(y_hat, kw, tm[:, :-1])
-                        l_wk = cross_entropy_loss(wk_log, tm[:, 1:])
+                        l_wk = per_sentence_ce(wk_log, tm[:, 1:])
                         l_joint = model.weight_sched.joint_loss(
-                            l_bob.float(), l_eve.float(), loss_bob_wrong=l_wk.float(), wk_weight=args.wk_weight, wk_tau=args.wk_tau
+                            l_bob.float(), l_eve.float(), loss_bob_wrong=l_wk, wk_weight=args.wk_weight, wk_tau=args.wk_tau
                         ) * wt
                     scaler_ab.scale(l_joint).backward()
                     b_bob += float(l_bob.item()) * wt
                     b_eve += float(l_eve.item()) * wt
-                    b_wk += float(l_wk.item()) * wt
+                    b_wk += float(l_wk.mean().item()) * wt
+                for ep_p in eve_params:
+                    ep_p.requires_grad_(True)
                 sync_gradients_ddp(ab_params, world_size)
                 scaler_ab.unscale_(opt_ab)
                 torch.nn.utils.clip_grad_norm_(ab_params, max_norm=1.0)
@@ -437,7 +481,7 @@ def train(args):
                     mB = s1 - s0
                     wt = mB / float(B)
                     sm, tm = src[s0:s1], tgt[s0:s1]
-                    ka, _ = generate_batch_keys(model, ha[s0:s1], hb[s0:s1], snr_db, args.key_source, bch_rates)
+                    ka, _ = generate_batch_keys(model, ha[s0:s1], hb[s0:s1], snr_db, args.key_source, bch_rates, training=True)
                     with torch.no_grad():
                         with make_autocast(device, amp_dtype):
                             _, y_bar = model.forward_alice_with_key(sm, ka, snr_db=snr_db)
@@ -483,7 +527,7 @@ def train(args):
             print(f"{epoch:>4} | {avg_bob:>7.4f} | {avg_wk:>7.4f} | {avg_eve:>7.4f} | {gap:>6.3f} | {tau_e:>5.2f} | {new_w:>5.2f} | {cur_lr:>8.2e} | {ep_sec:>6.1f}")
 
             if args.eval_every > 0 and (epoch % args.eval_every == 0 or epoch == end_epoch) and not args.smoke_test:
-                val = quick_validate_v3(model, test_tokens, tokenizer, 12.0, args.key_source, rho_corr, bch_rates, device, max_sents=args.val_sentences)
+                val = quick_validate_v3(model, val_tokens, tokenizer, 12.0, args.key_source, rho_corr, bch_rates, device, max_sents=args.val_sentences)
                 history["val_epochs"].append(epoch)
                 history["val_metrics"].append(val)
                 print(f"  [Val @ 12dB] {val}")
@@ -512,12 +556,27 @@ def train(args):
                 },
                 ckpt_path,
             )
+            if not args.smoke_test:
+                with open(hist_path, "w", encoding="utf-8") as f:
+                    json.dump(history, f, indent=2)
 
+        last_epoch = epoch
+        # Stop cleanly before Kaggle kills the session; --resume continues from checkpoint_latest.
+        stop = torch.tensor([0.0], device=device)
+        elapsed = time.perf_counter() - t_run
+        if args.max_hours > 0 and elapsed + 1.1 * (time.perf_counter() - t_ep) > args.max_hours * 3600.0:
+            stop.fill_(1.0)
         if world_size > 1:
-            dist.barrier()
+            dist.broadcast(stop, src=0)
+        if stop.item() > 0 and epoch < end_epoch:
+            if is_master:
+                print(f"[Time budget] Stopped after epoch {epoch}/{end_epoch}. Re-run with --resume to continue.")
+            break
 
     if is_master:
-        if args.smoke_test:
+        if last_epoch < end_epoch:
+            pass  # incomplete run: checkpoint_latest holds the state, do not publish final weights
+        elif args.smoke_test:
             if device.type == "cuda":
                 peak_gb = torch.cuda.max_memory_allocated(device) / (1024.0 ** 3)
                 print(f"[SMOKE TEST PASSED] Peak VRAM/GPU={peak_gb:.2f} GB | {steps_per_epoch} steps in {history['epoch_seconds'][-1]}s.")
@@ -550,8 +609,8 @@ if __name__ == "__main__":
     p.add_argument("--train_snrs", type=float, nargs="+", default=[9.0, 12.0, 15.0])
     p.add_argument("--target_gap", type=float, default=3.05)
     p.add_argument("--eve_floor", type=float, default=3.45)
-    p.add_argument("--wk_weight", type=float, default=0.80, help="White-box wrong-key hinge penalty weight")
-    p.add_argument("--wk_tau", type=float, default=4.50, help="Target CE floor for wrong-key Bob rejection")
+    p.add_argument("--wk_weight", type=float, default=0.60, help="White-box wrong-key hinge penalty weight")
+    p.add_argument("--wk_tau", type=float, default=3.60, help="Target CE floor for wrong-key Bob rejection")
     p.add_argument("--wk_near_prob", type=float, default=0.50, help="Fraction of wrong keys that flip 1-8 bits of k_A")
     p.add_argument("--keygen_ckpt", type=str, default="results/v3/csi_keygen_v3.pt")
     p.add_argument("--keygen_json", type=str, default="results/v3/csi_keygen_v3_results.json")
@@ -564,5 +623,7 @@ if __name__ == "__main__":
     p.add_argument("--vocab_size", type=int, default=30522)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--resume", action="store_true")
+    p.add_argument("--no_symbol_rotation", action="store_true", help="Original V3 cipher: feature rotations only, wide init")
     p.add_argument("--smoke_test", action="store_true")
+    p.add_argument("--max_hours", type=float, default=0.0, help="Stop cleanly before this many hours of training (0 = off)")
     train(p.parse_args())

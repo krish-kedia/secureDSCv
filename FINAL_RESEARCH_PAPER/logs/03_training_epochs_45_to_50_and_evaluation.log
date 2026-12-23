@@ -1,0 +1,357 @@
+6.5s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+6.5s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+6.5s 3 0.00s - to python to disable frozen modules.
+6.5s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.0s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.0s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.0s 7 0.00s - to python to disable frozen modules.
+7.0s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+12.8s 9 PyTorch: 2.11.0+cu130 | CUDA: True | GPUs: 2
+12.8s 10 GPU 0: Tesla T4
+12.8s 11 GPU 1: Tesla T4
+13.5s 12 Detected BUNDLE_ROOT: /kaggle/input/datasets/rokum0/securedscv-rokum-1
+14.5s 13 Ready. CACHE_PATH = /kaggle/input/datasets/rokum0/securedscv-rokum-1/europarl_cache_seqlen20.pt
+14.5s 14 Ready. TOK_PATH   = /kaggle/input/datasets/rokum0/securedscv-rokum-1/tokenizer
+14.5s 15 Configured Stage=v3_bch_pi | Run=V3_BCH_PI | Key=bch_lhl | Sched=pi (w=3.0)
+15.0s 16 Restoring csi_keygen_v3.pt <- /kaggle/input/notebooks/rokum0/notebookf6ff412dac/v3_outputs/csi_keygen_v3.pt
+15.2s 17 Restoring csi_keygen_v3_results.json <- /kaggle/input/notebooks/rokum0/notebookf6ff412dac/v3_outputs/csi_keygen_v3_results.json
+15.2s 18 Skipping Stage 1 (csi_keygen_v3.pt already present).
+15.8s 19 Restoring V3_BCH_PI_checkpoint_latest.pt <- /kaggle/input/notebooks/rokum0/notebookf6ff412dac/v3_outputs/V3_BCH_PI_checkpoint_latest.pt
+17.6s 20 Restoring V3_BCH_PI_best.pt <- /kaggle/input/notebooks/rokum0/notebookf6ff412dac/v3_outputs/V3_BCH_PI_best.pt
+18.9s 21 Restoring V3_BCH_PI_history.json <- /kaggle/input/notebooks/rokum0/notebookf6ff412dac/v3_outputs/V3_BCH_PI_history.json
+19.3s 22 Launching V3 Training: /usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 scripts/train_securedsc_v3.py --run_name V3_BCH_PI --key_source bch_lhl --scheduler_mode pi --fixed_w 3.0 --rho_corr 0.8 --epochs 50 --batch_size 1024 --micro_batch 256 --eval_every 10 --cache_path /kaggle/input/datasets/rokum0/securedscv-rokum-1/europarl_cache_seqlen20.pt --keygen_ckpt /kaggle/working/v3_outputs/csi_keygen_v3.pt --keygen_json /kaggle/working/v3_outputs/csi_keygen_v3_results.json --out_dir /kaggle/working/v3_outputs --train_snrs 9 12 15 --max_hours 6.5 --tokenizer_path /kaggle/input/datasets/rokum0/securedscv-rokum-1/tokenizer --resume
+20.8s 23 
+20.8s 24 *****************************************
+20.8s 25 Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+20.8s 26 *****************************************
+21.0s 27 
+21.0s 28 *****************************************
+21.0s 29 Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+21.0s 30 *****************************************
+21.0s 31 
+21.0s 32 
+21.0s 33 *****************************************
+21.0s 34 Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+21.0s 35 *****************************************
+51.4s 36 [V3 Setup] Run=V3_BCH_PI | GPUs=2 | AMP=torch.float16 | Epochs=50 | GlobalBS=1024 | KeySrc=bch_lhl | Sched=pi(w=3.0) | CSI=corr_ofdm(rho=0.8) | Tok=/kaggle/input/datasets/rokum0/securedscv-rokum-1/tokenizer
+51.4s 37 [BCH Rates] {0.0: 0.025, 3.0: 0.627, 6.0: 0.995, 9.0: 1.0, 12.0: 1.0, 15.0: 1.0}
+51.6s 38 [V3 Setup] Run=V3_BCH_PI | GPUs=2 | AMP=torch.float16 | Epochs=50 | GlobalBS=1024 | KeySrc=bch_lhl | Sched=pi(w=3.0) | CSI=corr_ofdm(rho=0.8) | Tok=/kaggle/input/datasets/rokum0/securedscv-rokum-1/tokenizer
+51.6s 39 [BCH Rates] {0.0: 0.025, 3.0: 0.627, 6.0: 0.995, 9.0: 1.0, 12.0: 1.0, 15.0: 1.0}
+51.7s 40 [Init] Loaded keygen 'kg_corr_64' <- /kaggle/working/v3_outputs/csi_keygen_v3.pt
+51.9s 41 [Init] Loaded keygen 'kg_corr_64' <- /kaggle/working/v3_outputs/csi_keygen_v3.pt
+52.3s 42 /usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+52.3s 43 return func(*args, **kwargs)
+52.5s 44 /usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+52.5s 45 return func(*args, **kwargs)
+52.5s 46 
+52.5s 47 /usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+52.5s 48 return func(*args, **kwargs)
+52.7s 49 [Resume] V3_BCH_PI from epoch 45 (best_score=0.9637)
+52.7s 50 
+52.7s 51 Ep |   L_Bob |    L_Wk |   L_Eve |    Gap |  TauE | W_adv |       LR |    Sec
+52.7s 52 ------------------------------------------------------------------------------
+52.9s 53 [Resume] V3_BCH_PI from epoch 45 (best_score=0.9637)
+52.9s 54 
+52.9s 55 Ep |   L_Bob |    L_Wk |   L_Eve |    Gap |  TauE | W_adv |       LR |    Sec
+52.9s 56 ------------------------------------------------------------------------------
+609.4s 57 45 |  0.2181 | 13.4992 |  3.5517 |  3.334 |  3.45 |  2.84 | 5.37e-05 |  556.7
+609.6s 58 45 |  0.2181 | 13.4992 |  3.5517 |  3.334 |  3.45 |  2.84 | 5.37e-05 |  556.7
+1166.3s 59 46 |  0.2160 | 13.4260 |  3.5488 |  3.333 |  3.45 |  2.84 | 4.96e-05 |  556.2
+1166.5s 60 46 |  0.2160 | 13.4260 |  3.5488 |  3.333 |  3.45 |  2.84 | 4.96e-05 |  556.2
+1722.3s 61 47 |  0.2133 | 13.4841 |  3.5492 |  3.336 |  3.45 |  2.83 | 4.61e-05 |  555.5
+1722.5s 62 47 |  0.2133 | 13.4841 |  3.5492 |  3.336 |  3.45 |  2.83 | 4.61e-05 |  555.5
+2278.3s 63 48 |  0.2117 | 13.4096 |  3.5488 |  3.337 |  3.45 |  2.83 | 4.35e-05 |  555.6
+2278.5s 64 48 |  0.2117 | 13.4096 |  3.5488 |  3.337 |  3.45 |  2.83 | 4.35e-05 |  555.6
+2836.1s 65 49 |  0.2095 | 13.1950 |  3.5465 |  3.337 |  3.45 |  2.83 | 4.15e-05 |  557.2
+2836.3s 66 49 |  0.2095 | 13.1950 |  3.5465 |  3.337 |  3.45 |  2.83 | 4.15e-05 |  557.2
+3392.6s 67 50 |  0.2090 | 13.2646 |  3.5501 |  3.341 |  3.45 |  2.82 | 4.04e-05 |  556.0
+3392.8s 68 50 |  0.2090 | 13.2646 |  3.5501 |  3.341 |  3.45 |  2.82 | 4.04e-05 |  556.0
+3393.1s 69 [Val @ 12dB] {'val_bob_ce': 0.0628, 'val_wk_ce': 12.9085, 'val_eve_ce': 3.3437, 'val_bob_1g': 0.997, 'val_bob_c4': 0.9683, 'val_wk_c4': 0.0, 'val_eve_c4': 0.0}
+3393.2s 70 [Best] Saved -> /kaggle/working/v3_outputs/V3_BCH_PI_best.pt (score=0.9683)
+3393.3s 71 [Val @ 12dB] {'val_bob_ce': 0.0628, 'val_wk_ce': 12.9085, 'val_eve_ce': 3.3437, 'val_bob_1g': 0.997, 'val_bob_c4': 0.9683, 'val_wk_c4': 0.0, 'val_eve_c4': 0.0}
+3393.3s 72 [Best] Saved -> /kaggle/working/v3_outputs/V3_BCH_PI_best.pt (score=0.9683)
+3393.8s 73 
+3393.8s 74 [Done] Final weights -> /kaggle/working/v3_outputs/V3_BCH_PI.pt | History -> /kaggle/working/v3_outputs/V3_BCH_PI_history.json
+3394.0s 75 
+3394.0s 76 [Done] Final weights -> /kaggle/working/v3_outputs/V3_BCH_PI.pt | History -> /kaggle/working/v3_outputs/V3_BCH_PI_history.json
+3397.7s 77 Evaluating: /usr/bin/python3 -u scripts/eval_securedsc_v3.py --model_path /kaggle/working/v3_outputs/V3_BCH_PI_best.pt --keygen_ckpt /kaggle/working/v3_outputs/csi_keygen_v3.pt --cache_path /kaggle/input/datasets/rokum0/securedscv-rokum-1/europarl_cache_seqlen20.pt --key_source bch_lhl --rho_corr 0.8 --num_sentences 500 --posthoc_epochs 8 --posthoc_train_n 120000 --out_json /kaggle/working/v3_outputs/V3_BCH_PI_eval.json --tokenizer_path /kaggle/input/datasets/rokum0/securedscv-rokum-1/tokenizer
+3408.2s 78 [Eval V3] Loaded /kaggle/working/v3_outputs/V3_BCH_PI_best.pt on cuda (Tokenizer=/kaggle/input/datasets/rokum0/securedscv-rokum-1/tokenizer)
+3408.2s 79 [Eval V3] Loaded kg_corr_128 <- /kaggle/working/v3_outputs/csi_keygen_v3.pt
+3408.2s 80 
+3408.2s 81 === SNR Sweep [ideal_key] (500 sents, rho_corr=0.80) ===
+3408.2s 82 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3408.2s 83 ----------------------------------------------------------------------------------
+3408.4s 84 [Eval V3] Loaded /kaggle/working/v3_outputs/V3_BCH_PI_best.pt on cuda (Tokenizer=/kaggle/input/datasets/rokum0/securedscv-rokum-1/tokenizer)
+3408.4s 85 [Eval V3] Loaded kg_corr_128 <- /kaggle/working/v3_outputs/csi_keygen_v3.pt
+3408.4s 86 
+3408.4s 87 === SNR Sweep [ideal_key] (500 sents, rho_corr=0.80) ===
+3408.4s 88 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3408.4s 89 ----------------------------------------------------------------------------------
+3410.6s 90 0 | 100.00% | 100.00% |  0.0263 |  0.0000 |  0.0287 |  0.1292 |  0.0004 |  0.0083
+3410.8s 91 0 | 100.00% | 100.00% |  0.0263 |  0.0000 |  0.0287 |  0.1292 |  0.0004 |  0.0083
+3412.5s 92 3 | 100.00% | 100.00% |  0.1721 |  0.0408 |  0.1804 |  0.1412 |  0.0003 |  0.0169
+3412.7s 93 3 | 100.00% | 100.00% |  0.1721 |  0.0408 |  0.1804 |  0.1412 |  0.0003 |  0.0169
+3414.3s 94 6 | 100.00% | 100.00% |  0.8329 |  0.6722 |  0.8390 |  0.1591 |  0.0031 |  0.0254
+3414.5s 95 6 | 100.00% | 100.00% |  0.8329 |  0.6722 |  0.8390 |  0.1591 |  0.0031 |  0.0254
+3416.2s 96 9 | 100.00% | 100.00% |  0.9857 |  0.9412 |  0.9837 |  0.1667 |  0.0028 |  0.0283
+3416.4s 97 9 | 100.00% | 100.00% |  0.9857 |  0.9412 |  0.9837 |  0.1667 |  0.0028 |  0.0283
+3418.1s 98 12 | 100.00% | 100.00% |  0.9906 |  0.9612 |  0.9902 |  0.1674 |  0.0024 |  0.0236
+3418.3s 99 12 | 100.00% | 100.00% |  0.9906 |  0.9612 |  0.9902 |  0.1674 |  0.0024 |  0.0236
+3420.0s 100 15 | 100.00% | 100.00% |  0.9926 |  0.9636 |  0.9922 |  0.1743 |  0.0061 |  0.0311
+3420.0s 101 
+3420.0s 102 === SNR Sweep [zero_comm] (500 sents, rho_corr=0.80) ===
+3420.0s 103 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3420.0s 104 ----------------------------------------------------------------------------------
+3420.2s 105 15 | 100.00% | 100.00% |  0.9926 |  0.9636 |  0.9922 |  0.1743 |  0.0061 |  0.0311
+3420.2s 106 
+3420.2s 107 === SNR Sweep [zero_comm] (500 sents, rho_corr=0.80) ===
+3420.2s 108 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3420.2s 109 ----------------------------------------------------------------------------------
+3421.9s 110 0 |  75.25% |   0.00% |  0.0012 |  0.0000 |  0.0023 |  0.1272 |  0.0000 |  0.0108
+3422.1s 111 0 |  75.25% |   0.00% |  0.0012 |  0.0000 |  0.0023 |  0.1272 |  0.0000 |  0.0108
+3423.7s 112 3 |  80.84% |   0.00% |  0.0011 |  0.0000 |  0.0011 |  0.1433 |  0.0006 |  0.0159
+3423.9s 113 3 |  80.84% |   0.00% |  0.0011 |  0.0000 |  0.0011 |  0.1433 |  0.0006 |  0.0159
+3425.6s 114 6 |  85.53% |   0.00% |  0.0007 |  0.0000 |  0.0017 |  0.1566 |  0.0035 |  0.0238
+3425.8s 115 6 |  85.53% |   0.00% |  0.0007 |  0.0000 |  0.0017 |  0.1566 |  0.0035 |  0.0238
+3427.5s 116 9 |  89.66% |   0.00% |  0.0047 |  0.0015 |  0.0076 |  0.1648 |  0.0026 |  0.0243
+3427.7s 117 9 |  89.66% |   0.00% |  0.0047 |  0.0015 |  0.0076 |  0.1648 |  0.0026 |  0.0243
+3429.3s 118 12 |  92.51% |   1.40% |  0.0217 |  0.0168 |  0.0247 |  0.1723 |  0.0040 |  0.0260
+3429.5s 119 12 |  92.51% |   1.40% |  0.0217 |  0.0168 |  0.0247 |  0.1723 |  0.0040 |  0.0260
+3431.2s 120 15 |  94.58% |   2.40% |  0.0379 |  0.0303 |  0.0441 |  0.1768 |  0.0040 |  0.0268
+3431.2s 121 
+3431.2s 122 === SNR Sweep [bch_1probe] (500 sents, rho_corr=0.80) ===
+3431.2s 123 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3431.2s 124 ----------------------------------------------------------------------------------
+3431.5s 125 15 |  94.58% |   2.40% |  0.0379 |  0.0303 |  0.0441 |  0.1768 |  0.0040 |  0.0268
+3431.5s 126 
+3431.5s 127 === SNR Sweep [bch_1probe] (500 sents, rho_corr=0.80) ===
+3431.5s 128 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3431.5s 129 ----------------------------------------------------------------------------------
+3433.8s 130 0 |  51.29% |   2.80% |  0.0023 |  0.0000 |  0.0027 |  0.1280 |  0.0000 |  0.0083
+3434.0s 131 0 |  51.29% |   2.80% |  0.0023 |  0.0000 |  0.0027 |  0.1280 |  0.0000 |  0.0083
+3436.3s 132 3 |  61.86% |  24.20% |  0.0426 |  0.0093 |  0.0435 |  0.1438 |  0.0003 |  0.0170
+3436.5s 133 3 |  61.86% |  24.20% |  0.0426 |  0.0093 |  0.0435 |  0.1438 |  0.0003 |  0.0170
+3438.7s 134 6 |  87.17% |  74.60% |  0.6234 |  0.5069 |  0.6241 |  0.1576 |  0.0023 |  0.0224
+3438.9s 135 6 |  87.17% |  74.60% |  0.6234 |  0.5069 |  0.6241 |  0.1576 |  0.0023 |  0.0224
+3440.9s 136 9 |  99.41% |  98.80% |  0.9747 |  0.9348 |  0.9733 |  0.1621 |  0.0030 |  0.0212
+3441.1s 137 9 |  99.41% |  98.80% |  0.9747 |  0.9348 |  0.9733 |  0.1621 |  0.0030 |  0.0212
+3442.9s 138 12 | 100.00% | 100.00% |  0.9911 |  0.9545 |  0.9914 |  0.1694 |  0.0036 |  0.0250
+3443.1s 139 12 | 100.00% | 100.00% |  0.9911 |  0.9545 |  0.9914 |  0.1694 |  0.0036 |  0.0250
+3444.9s 140 15 | 100.00% | 100.00% |  0.9922 |  0.9649 |  0.9917 |  0.1706 |  0.0039 |  0.0251
+3444.9s 141 
+3444.9s 142 === SNR Sweep [bch_2probe] (500 sents, rho_corr=0.80) ===
+3444.9s 143 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3444.9s 144 ----------------------------------------------------------------------------------
+3445.1s 145 15 | 100.00% | 100.00% |  0.9922 |  0.9649 |  0.9917 |  0.1706 |  0.0039 |  0.0251
+3445.1s 146 
+3445.1s 147 === SNR Sweep [bch_2probe] (500 sents, rho_corr=0.80) ===
+3445.1s 148 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3445.1s 149 ----------------------------------------------------------------------------------
+3447.3s 150 0 |  79.90% |  59.80% |  0.0130 |  0.0004 |  0.0139 |  0.1263 |  0.0000 |  0.0099
+3447.5s 151 0 |  79.90% |  59.80% |  0.0130 |  0.0004 |  0.0139 |  0.1263 |  0.0000 |  0.0099
+3449.3s 152 3 |  99.15% |  98.40% |  0.1749 |  0.0319 |  0.1879 |  0.1409 |  0.0007 |  0.0169
+3449.6s 153 3 |  99.15% |  98.40% |  0.1749 |  0.0319 |  0.1879 |  0.1409 |  0.0007 |  0.0169
+3451.3s 154 6 |  99.88% |  99.80% |  0.8420 |  0.6728 |  0.8395 |  0.1618 |  0.0019 |  0.0256
+3451.5s 155 6 |  99.88% |  99.80% |  0.8420 |  0.6728 |  0.8395 |  0.1618 |  0.0019 |  0.0256
+3453.3s 156 9 | 100.00% | 100.00% |  0.9873 |  0.9445 |  0.9871 |  0.1688 |  0.0055 |  0.0249
+3453.5s 157 9 | 100.00% | 100.00% |  0.9873 |  0.9445 |  0.9871 |  0.1688 |  0.0055 |  0.0249
+3455.3s 158 12 | 100.00% | 100.00% |  0.9915 |  0.9600 |  0.9917 |  0.1698 |  0.0034 |  0.0275
+3455.5s 159 12 | 100.00% | 100.00% |  0.9915 |  0.9600 |  0.9917 |  0.1698 |  0.0034 |  0.0275
+3457.3s 160 15 | 100.00% | 100.00% |  0.9914 |  0.9640 |  0.9916 |  0.1786 |  0.0041 |  0.0306
+3457.3s 161 
+3457.3s 162 === SNR Sweep [3p_bch_lhl] (500 sents, rho_corr=0.80) ===
+3457.3s 163 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3457.3s 164 ----------------------------------------------------------------------------------
+3457.5s 165 15 | 100.00% | 100.00% |  0.9914 |  0.9640 |  0.9916 |  0.1786 |  0.0041 |  0.0306
+3457.5s 166 
+3457.5s 167 === SNR Sweep [3p_bch_lhl] (500 sents, rho_corr=0.80) ===
+3457.5s 168 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3457.5s 169 ----------------------------------------------------------------------------------
+3460.5s 170 0 |  51.86% |   3.80% |  0.0009 |  0.0000 |  0.0016 |  0.1284 |  0.0000 |  0.0111
+3460.7s 171 0 |  51.86% |   3.80% |  0.0009 |  0.0000 |  0.0016 |  0.1284 |  0.0000 |  0.0111
+3463.3s 172 3 |  81.93% |  64.00% |  0.1180 |  0.0349 |  0.1211 |  0.1420 |  0.0003 |  0.0190
+3463.5s 173 3 |  81.93% |  64.00% |  0.1180 |  0.0349 |  0.1211 |  0.1420 |  0.0003 |  0.0190
+3465.5s 174 6 |  99.79% |  99.60% |  0.8444 |  0.6829 |  0.8419 |  0.1518 |  0.0028 |  0.0216
+3465.7s 175 6 |  99.79% |  99.60% |  0.8444 |  0.6829 |  0.8419 |  0.1518 |  0.0028 |  0.0216
+3467.5s 176 9 | 100.00% | 100.00% |  0.9864 |  0.9420 |  0.9856 |  0.1680 |  0.0046 |  0.0275
+3467.7s 177 9 | 100.00% | 100.00% |  0.9864 |  0.9420 |  0.9856 |  0.1680 |  0.0046 |  0.0275
+3469.5s 178 12 | 100.00% | 100.00% |  0.9901 |  0.9579 |  0.9897 |  0.1675 |  0.0028 |  0.0248
+3469.7s 179 12 | 100.00% | 100.00% |  0.9901 |  0.9579 |  0.9897 |  0.1675 |  0.0028 |  0.0248
+3471.6s 180 15 | 100.00% | 100.00% |  0.9922 |  0.9626 |  0.9920 |  0.1760 |  0.0040 |  0.0295
+3471.7s 181 
+3471.7s 182 === White-Box Key Sensitivity Test @ 12 dB (200 sents) ===
+3471.8s 183 15 | 100.00% | 100.00% |  0.9922 |  0.9626 |  0.9920 |  0.1760 |  0.0040 |  0.0295
+3471.8s 184 
+3471.8s 185 === White-Box Key Sensitivity Test @ 12 dB (200 sents) ===
+3472.1s 186 exact_match_0flips     | BLEU-1=0.9926 | C4=0.9596 [0.9454,0.9733] | ContentF1=0.9932
+3472.3s 187 exact_match_0flips     | BLEU-1=0.9926 | C4=0.9596 [0.9454,0.9733] | ContentF1=0.9932
+3472.4s 188 avalanche_1bit_flip    | BLEU-1=0.0405 | C4=0.0154 [0.0041,0.0295] | ContentF1=0.0505
+3472.6s 189 avalanche_1bit_flip    | BLEU-1=0.0405 | C4=0.0154 [0.0041,0.0295] | ContentF1=0.0505
+3472.8s 190 avalanche_4bit_flip    | BLEU-1=0.0091 | C4=0.0022 [0.0000,0.0067] | ContentF1=0.0100
+3473.0s 191 avalanche_4bit_flip    | BLEU-1=0.0091 | C4=0.0022 [0.0000,0.0067] | ContentF1=0.0100
+3473.1s 192 random_wrong_key       | BLEU-1=0.0003 | C4=0.0000 [0.0000,0.0000] | ContentF1=0.0007
+3473.1s 193 
+3473.1s 194 === Correlated Spatial Eve Stress Test (rho_corr=0.80, 150 sents @ 12 dB) ===
+3473.3s 195 random_wrong_key       | BLEU-1=0.0003 | C4=0.0000 [0.0000,0.0000] | ContentF1=0.0007
+3473.3s 196 
+3473.3s 197 === Correlated Spatial Eve Stress Test (rho_corr=0.80, 150 sents @ 12 dB) ===
+3475.5s 198 rho_s=0.00 (d~0.383l) -> {'dist_lambda_c': 0.383, 'zc_eve_bit_kar_pct': 50.25, 'zc_eve_c4': 0.0053, 'zc_eve_cf1': 0.0339, 'zc_whitebox_c4': 0.0, 'bch1p_eve_bit_kar_pct': 49.79, 'bch1p_eve_exact_pct': 0.0, 'bch1p_eve_c4': 0.0, 'bch1p_whitebox_c4': 0.0, 'bch3p_lhl_eve_bit_kar_pct': 51.12, 'bch3p_lhl_eve_exact_pct': 0.0, 'bch3p_lhl_eve_c4': 0.0063, 'bch3p_lhl_whitebox_c4': 0.0}
+3475.7s 199 rho_s=0.00 (d~0.383l) -> {'dist_lambda_c': 0.383, 'zc_eve_bit_kar_pct': 50.25, 'zc_eve_c4': 0.0053, 'zc_eve_cf1': 0.0339, 'zc_whitebox_c4': 0.0, 'bch1p_eve_bit_kar_pct': 49.79, 'bch1p_eve_exact_pct': 0.0, 'bch1p_eve_c4': 0.0, 'bch1p_whitebox_c4': 0.0, 'bch3p_lhl_eve_bit_kar_pct': 51.12, 'bch3p_lhl_eve_exact_pct': 0.0, 'bch3p_lhl_eve_c4': 0.0063, 'bch3p_lhl_whitebox_c4': 0.0}
+3477.8s 200 rho_s=0.25 (d~0.311l) -> {'dist_lambda_c': 0.311, 'zc_eve_bit_kar_pct': 57.4, 'zc_eve_c4': 0.0014, 'zc_eve_cf1': 0.0253, 'zc_whitebox_c4': 0.0, 'bch1p_eve_bit_kar_pct': 49.54, 'bch1p_eve_exact_pct': 0.0, 'bch1p_eve_c4': 0.0054, 'bch1p_whitebox_c4': 0.0, 'bch3p_lhl_eve_bit_kar_pct': 50.42, 'bch3p_lhl_eve_exact_pct': 0.0, 'bch3p_lhl_eve_c4': 0.0052, 'bch3p_lhl_whitebox_c4': 0.0}
+3478.0s 201 rho_s=0.25 (d~0.311l) -> {'dist_lambda_c': 0.311, 'zc_eve_bit_kar_pct': 57.4, 'zc_eve_c4': 0.0014, 'zc_eve_cf1': 0.0253, 'zc_whitebox_c4': 0.0, 'bch1p_eve_bit_kar_pct': 49.54, 'bch1p_eve_exact_pct': 0.0, 'bch1p_eve_c4': 0.0054, 'bch1p_whitebox_c4': 0.0, 'bch3p_lhl_eve_bit_kar_pct': 50.42, 'bch3p_lhl_eve_exact_pct': 0.0, 'bch3p_lhl_eve_c4': 0.0052, 'bch3p_lhl_whitebox_c4': 0.0}
+3480.1s 202 rho_s=0.50 (d~0.242l) -> {'dist_lambda_c': 0.242, 'zc_eve_bit_kar_pct': 66.27, 'zc_eve_c4': 0.001, 'zc_eve_cf1': 0.0265, 'zc_whitebox_c4': 0.0, 'bch1p_eve_bit_kar_pct': 49.6, 'bch1p_eve_exact_pct': 0.0, 'bch1p_eve_c4': 0.0039, 'bch1p_whitebox_c4': 0.0, 'bch3p_lhl_eve_bit_kar_pct': 50.47, 'bch3p_lhl_eve_exact_pct': 0.0, 'bch3p_lhl_eve_c4': 0.0029, 'bch3p_lhl_whitebox_c4': 0.0}
+3480.3s 203 rho_s=0.50 (d~0.242l) -> {'dist_lambda_c': 0.242, 'zc_eve_bit_kar_pct': 66.27, 'zc_eve_c4': 0.001, 'zc_eve_cf1': 0.0265, 'zc_whitebox_c4': 0.0, 'bch1p_eve_bit_kar_pct': 49.6, 'bch1p_eve_exact_pct': 0.0, 'bch1p_eve_c4': 0.0039, 'bch1p_whitebox_c4': 0.0, 'bch3p_lhl_eve_bit_kar_pct': 50.47, 'bch3p_lhl_eve_exact_pct': 0.0, 'bch3p_lhl_eve_c4': 0.0029, 'bch3p_lhl_whitebox_c4': 0.0}
+3482.5s 204 rho_s=0.75 (d~0.163l) -> {'dist_lambda_c': 0.163, 'zc_eve_bit_kar_pct': 76.27, 'zc_eve_c4': 0.001, 'zc_eve_cf1': 0.0204, 'zc_whitebox_c4': 0.0, 'bch1p_eve_bit_kar_pct': 51.55, 'bch1p_eve_exact_pct': 3.33, 'bch1p_eve_c4': 0.0019, 'bch1p_whitebox_c4': 0.032, 'bch3p_lhl_eve_bit_kar_pct': 50.12, 'bch3p_lhl_eve_exact_pct': 0.0, 'bch3p_lhl_eve_c4': 0.0043, 'bch3p_lhl_whitebox_c4': 0.0}
+3482.7s 205 rho_s=0.75 (d~0.163l) -> {'dist_lambda_c': 0.163, 'zc_eve_bit_kar_pct': 76.27, 'zc_eve_c4': 0.001, 'zc_eve_cf1': 0.0204, 'zc_whitebox_c4': 0.0, 'bch1p_eve_bit_kar_pct': 51.55, 'bch1p_eve_exact_pct': 3.33, 'bch1p_eve_c4': 0.0019, 'bch1p_whitebox_c4': 0.032, 'bch3p_lhl_eve_bit_kar_pct': 50.12, 'bch3p_lhl_eve_exact_pct': 0.0, 'bch3p_lhl_eve_c4': 0.0043, 'bch3p_lhl_whitebox_c4': 0.0}
+3484.8s 206 rho_s=0.90 (d~0.101l) -> {'dist_lambda_c': 0.101, 'zc_eve_bit_kar_pct': 83.71, 'zc_eve_c4': 0.0, 'zc_eve_cf1': 0.0284, 'zc_whitebox_c4': 0.0, 'bch1p_eve_bit_kar_pct': 65.59, 'bch1p_eve_exact_pct': 32.0, 'bch1p_eve_c4': 0.0035, 'bch1p_whitebox_c4': 0.3061, 'bch3p_lhl_eve_bit_kar_pct': 74.14, 'bch3p_lhl_eve_exact_pct': 48.67, 'bch3p_lhl_eve_c4': 0.001, 'bch3p_lhl_whitebox_c4': 0.4752}
+3485.0s 207 rho_s=0.90 (d~0.101l) -> {'dist_lambda_c': 0.101, 'zc_eve_bit_kar_pct': 83.71, 'zc_eve_c4': 0.0, 'zc_eve_cf1': 0.0284, 'zc_whitebox_c4': 0.0, 'bch1p_eve_bit_kar_pct': 65.59, 'bch1p_eve_exact_pct': 32.0, 'bch1p_eve_c4': 0.0035, 'bch1p_whitebox_c4': 0.3061, 'bch3p_lhl_eve_bit_kar_pct': 74.14, 'bch3p_lhl_eve_exact_pct': 48.67, 'bch3p_lhl_eve_c4': 0.001, 'bch3p_lhl_whitebox_c4': 0.4752}
+3486.7s 208 rho_s=0.99 (d~0.032l) -> {'dist_lambda_c': 0.032, 'zc_eve_bit_kar_pct': 91.47, 'zc_eve_c4': 0.003, 'zc_eve_cf1': 0.0239, 'zc_whitebox_c4': 0.0, 'bch1p_eve_bit_kar_pct': 98.96, 'bch1p_eve_exact_pct': 98.0, 'bch1p_eve_c4': 0.0024, 'bch1p_whitebox_c4': 0.9392, 'bch3p_lhl_eve_bit_kar_pct': 100.0, 'bch3p_lhl_eve_exact_pct': 100.0, 'bch3p_lhl_eve_c4': 0.001, 'bch3p_lhl_whitebox_c4': 0.9616}
+3486.9s 209 rho_s=0.99 (d~0.032l) -> {'dist_lambda_c': 0.032, 'zc_eve_bit_kar_pct': 91.47, 'zc_eve_c4': 0.003, 'zc_eve_cf1': 0.0239, 'zc_whitebox_c4': 0.0, 'bch1p_eve_bit_kar_pct': 98.96, 'bch1p_eve_exact_pct': 98.0, 'bch1p_eve_c4': 0.0024, 'bch1p_whitebox_c4': 0.9392, 'bch3p_lhl_eve_bit_kar_pct': 100.0, 'bch3p_lhl_eve_exact_pct': 100.0, 'bch3p_lhl_eve_c4': 0.001, 'bch3p_lhl_whitebox_c4': 0.9616}
+3490.5s 210 
+3490.5s 211 === Clean Hardware & Protocol Accounting (Eve Excluded from Inference Total) ===
+3490.5s 212 {
+3490.5s 213 "device_name": "Tesla T4",
+3490.5s 214 "params": {
+3490.5s 215 "csi_key_gen_64": 122882,
+3490.5s 216 "alice_tx": 5769626,
+3490.5s 217 "bob_rx": 10096954,
+3490.5s 218 "inference_alice_plus_bob_total": 15866580,
+3490.5s 219 "csi_key_gen_128_used_by_bch_modes": 147458,
+3490.5s 220 "inference_total_bch_mode": 15891156,
+3490.5s 221 "eve_training_only": 10105274,
+3490.5s 222 "full_training_checkpoint_total": 25971854
+3490.5s 223 },
+3490.5s 224 "flops": {
+3490.5s 225 "keygen": 245760,
+3490.5s 226 "alice_tx": 68995072,
+3490.5s 227 "bob_ar_rx": 1993720832,
+3490.5s 228 "alice_plus_bob_e2e_inference": 2062715904,
+3490.5s 229 "eve_ar_rx_training_only": 1993456640
+3490.5s 230 },
+3490.5s 231 "device_latency_ms": {
+3490.5s 232 "keygen": {
+3490.5s 233 "mean_ms": 0.376,
+3490.5s 234 "median_ms": 0.371
+3490.5s 235 },
+3490.5s 236 "alice_tx": {
+3490.5s 237 "mean_ms": 4.66,
+3490.5s 238 "median_ms": 4.605
+3490.5s 239 },
+3490.5s 240 "bob_ar_rx": {
+3490.5s 241 "mean_ms": 72.817,
+3490.5s 242 "median_ms": 73.177
+3490.5s 243 },
+3490.5s 244 "alice_plus_bob_e2e_mean_ms": 77.477
+3490.5s 245 },
+3490.5s 246 "cpu_bch_3p_lhl_reconcile_ms": {
+3490.5s 247 "mean_ms": 0.485,
+3490.5s 248 "median_ms": 0.455
+3490.5s 249 }
+3490.5s 250 }
+3490.5s 251 
+3490.5s 252 === SNR Sweep [3p_bch_lhl] (200 sents, rho_corr=0.80) ===
+3490.5s 253 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3490.5s 254 ----------------------------------------------------------------------------------
+3490.7s 255 
+3490.7s 256 === Clean Hardware & Protocol Accounting (Eve Excluded from Inference Total) ===
+3490.7s 257 {
+3490.7s 258 "device_name": "Tesla T4",
+3490.7s 259 "params": {
+3490.7s 260 "csi_key_gen_64": 122882,
+3490.7s 261 "alice_tx": 5769626,
+3490.7s 262 "bob_rx": 10096954,
+3490.7s 263 "inference_alice_plus_bob_total": 15866580,
+3490.7s 264 "csi_key_gen_128_used_by_bch_modes": 147458,
+3490.7s 265 "inference_total_bch_mode": 15891156,
+3490.7s 266 "eve_training_only": 10105274,
+3490.7s 267 "full_training_checkpoint_total": 25971854
+3490.7s 268 },
+3490.7s 269 "flops": {
+3490.7s 270 "keygen": 245760,
+3490.7s 271 "alice_tx": 68995072,
+3490.7s 272 "bob_ar_rx": 1993720832,
+3490.7s 273 "alice_plus_bob_e2e_inference": 2062715904,
+3490.7s 274 "eve_ar_rx_training_only": 1993456640
+3490.7s 275 },
+3490.7s 276 "device_latency_ms": {
+3490.7s 277 "keygen": {
+3490.7s 278 "mean_ms": 0.376,
+3490.7s 279 "median_ms": 0.371
+3490.7s 280 },
+3490.7s 281 "alice_tx": {
+3490.7s 282 "mean_ms": 4.66,
+3490.7s 283 "median_ms": 4.605
+3490.7s 284 },
+3490.7s 285 "bob_ar_rx": {
+3490.7s 286 "mean_ms": 72.817,
+3490.7s 287 "median_ms": 73.177
+3490.7s 288 },
+3490.7s 289 "alice_plus_bob_e2e_mean_ms": 77.477
+3490.7s 290 },
+3490.7s 291 "cpu_bch_3p_lhl_reconcile_ms": {
+3490.7s 292 "mean_ms": 0.485,
+3490.7s 293 "median_ms": 0.455
+3490.7s 294 }
+3490.7s 295 }
+3490.7s 296 
+3490.7s 297 === SNR Sweep [3p_bch_lhl] (200 sents, rho_corr=0.80) ===
+3490.7s 298 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3490.7s 299 ----------------------------------------------------------------------------------
+3491.5s 300 12 | 100.00% | 100.00% |  0.9906 |  0.9549 |  0.9902 |  0.1624 |  0.0007 |  0.0257
+3491.5s 301 
+3491.5s 302 === SNR Sweep [3p_bch_lhl] (200 sents, rho_corr=0.80) ===
+3491.5s 303 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3491.5s 304 ----------------------------------------------------------------------------------
+3491.7s 305 12 | 100.00% | 100.00% |  0.9906 |  0.9549 |  0.9902 |  0.1624 |  0.0007 |  0.0257
+3491.7s 306 
+3491.7s 307 === SNR Sweep [3p_bch_lhl] (200 sents, rho_corr=0.80) ===
+3491.7s 308 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3491.7s 309 ----------------------------------------------------------------------------------
+3492.4s 310 12 | 100.00% | 100.00% |  0.9926 |  0.9647 |  0.9920 |  0.1678 |  0.0035 |  0.0291
+3492.4s 311 
+3492.4s 312 === SNR Sweep [3p_bch_lhl] (200 sents, rho_corr=0.80) ===
+3492.4s 313 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3492.4s 314 ----------------------------------------------------------------------------------
+3492.6s 315 12 | 100.00% | 100.00% |  0.9926 |  0.9647 |  0.9920 |  0.1678 |  0.0035 |  0.0291
+3492.6s 316 
+3492.6s 317 === SNR Sweep [3p_bch_lhl] (200 sents, rho_corr=0.80) ===
+3492.6s 318 SNR |  BitKAR |   ExKAR |   Bob1g |   BobC4 |   BobF1 |   Eve1g |   EveC4 |   EveF1
+3492.6s 319 ----------------------------------------------------------------------------------
+3493.2s 320 12 | 100.00% | 100.00% |  0.9917 |  0.9640 |  0.9925 |  0.1686 |  0.0008 |  0.0210
+3493.4s 321 12 | 100.00% | 100.00% |  0.9917 |  0.9640 |  0.9925 |  0.1686 |  0.0008 |  0.0210
+3493.5s 322 
+3493.5s 323 === Post-Hoc Frozen-Alice Strong Eve Evaluation (120,000 pairs, 8 epochs @ 12 dB, key_source=bch_lhl) ===
+3493.7s 324 
+3493.7s 325 === Post-Hoc Frozen-Alice Strong Eve Evaluation (120,000 pairs, 8 epochs @ 12 dB, key_source=bch_lhl) ===
+3530.3s 326 [FreshEve_Scratch] ep 1/8 -> L_Eve=6.1850
+3530.5s 327 [FreshEve_Scratch] ep 1/8 -> L_Eve=6.1850
+3784.0s 328 [FreshEve_Scratch] ep 8/8 -> L_Eve=4.2994
+3784.2s 329 [FreshEve_Scratch] ep 8/8 -> L_Eve=4.2994
+3784.5s 330 [FreshEve_Scratch Test] BLEU-1=0.1523 | C4=0.0019 | ContentF1=0.0306 | EmbCos=0.3488
+3784.7s 331 [FreshEve_Scratch Test] BLEU-1=0.1523 | C4=0.0019 | ContentF1=0.0306 | EmbCos=0.3488
+3820.7s 332 [FreshEve_WhiteBoxInit] ep 1/8 -> L_Eve=4.7384
+3821.0s 333 [FreshEve_WhiteBoxInit] ep 1/8 -> L_Eve=4.7384
+4074.6s 334 [FreshEve_WhiteBoxInit] ep 8/8 -> L_Eve=3.8661
+4074.8s 335 [FreshEve_WhiteBoxInit] ep 8/8 -> L_Eve=3.8661
+4075.0s 336 [FreshEve_WhiteBoxInit Test] BLEU-1=0.1672 | C4=0.0069 | ContentF1=0.0278 | EmbCos=0.3548
+4075.1s 337 
+4075.1s 338 [Done] V3 Evaluation saved -> /kaggle/working/v3_outputs/V3_BCH_PI_eval.json
+4075.3s 339 [FreshEve_WhiteBoxInit Test] BLEU-1=0.1672 | C4=0.0069 | ContentF1=0.0278 | EmbCos=0.3548
+4075.3s 340 
+4075.3s 341 [Done] V3 Evaluation saved -> /kaggle/working/v3_outputs/V3_BCH_PI_eval.json
+4077.1s 342 
+4077.1s 343 === V3 Verification Summary @ 12 dB ===
+4077.1s 344 White-Box Key Sensitivity (Bob C4): {'exact_match_0flips': 0.9596, 'avalanche_1bit_flip': 0.0154, 'avalanche_4bit_flip': 0.0022, 'random_wrong_key': 0.0}
+4077.1s 345 Post-Hoc Strong Eve (C4 / ContentF1): {'FreshEve_Scratch': (0.0019, 0.0306), 'FreshEve_WhiteBoxInit': (0.0069, 0.0278)}
+4077.1s 346 Correlated Eve @ rho_s=0.90: {'dist_lambda_c': 0.101, 'zc_eve_bit_kar_pct': 83.71, 'zc_eve_c4': 0.0, 'zc_eve_cf1': 0.0284, 'zc_whitebox_c4': 0.0, 'bch1p_eve_bit_kar_pct': 65.59, 'bch1p_eve_exact_pct': 32.0, 'bch1p_eve_c4': 0.0035, 'bch1p_whitebox_c4': 0.3061, 'bch3p_lhl_eve_bit_kar_pct': 74.14, 'bch3p_lhl_eve_exact_pct': 48.67, 'bch3p_lhl_eve_c4': 0.001, 'bch3p_lhl_whitebox_c4': 0.4752}
+4098.5s 347 Downloadable V3 archive -> /kaggle/working/v3_outputs.zip
+4101.6s 348 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+4101.6s 349 cells[i][c] = re.sub('\\\\\|', '|', cell)
+4101.8s 350 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+4101.8s 351 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+4102.5s 352 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+4102.6s 353 [NbConvertApp] Writing 125666 bytes to __notebook__.ipynb
+4105.0s 354 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+4105.6s 355 [NbConvertApp] Support files will be in __results___files/
+4105.6s 356 [NbConvertApp] Making directory __results___files
+4105.6s 357 [NbConvertApp] Writing 345306 bytes to __results__.html

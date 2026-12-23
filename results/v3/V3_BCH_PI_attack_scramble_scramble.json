@@ -1,0 +1,208 @@
+{
+  "model_path": "/kaggle/input/notebooks/rokum0/securedsc-notebook-1/v3_outputs/V3_BCH_PI_best.pt",
+  "snr_db": 12.0,
+  "bob": {
+    "6": {
+      "no_scramble": {
+        "mean": 0.696,
+        "ci95_lo": 0.6697,
+        "ci95_hi": 0.7209
+      },
+      "scramble": {
+        "mean": 0.6872,
+        "ci95_lo": 0.6597,
+        "ci95_hi": 0.7141
+      },
+      "one_bit_wrong": {
+        "mean": 0.0,
+        "ci95_lo": 0.0,
+        "ci95_hi": 0.0
+      }
+    },
+    "9": {
+      "no_scramble": {
+        "mean": 0.9404,
+        "ci95_lo": 0.9295,
+        "ci95_hi": 0.951
+      },
+      "scramble": {
+        "mean": 0.9464,
+        "ci95_lo": 0.9359,
+        "ci95_hi": 0.9574
+      },
+      "one_bit_wrong": {
+        "mean": 0.0,
+        "ci95_lo": 0.0,
+        "ci95_hi": 0.0
+      }
+    },
+    "12": {
+      "no_scramble": {
+        "mean": 0.9565,
+        "ci95_lo": 0.9459,
+        "ci95_hi": 0.9658
+      },
+      "scramble": {
+        "mean": 0.9591,
+        "ci95_lo": 0.9491,
+        "ci95_hi": 0.9682
+      },
+      "one_bit_wrong": {
+        "mean": 0.0,
+        "ci95_lo": 0.0,
+        "ci95_hi": 0.0
+      }
+    },
+    "15": {
+      "no_scramble": {
+        "mean": 0.9657,
+        "ci95_lo": 0.9559,
+        "ci95_hi": 0.9751
+      },
+      "scramble": {
+        "mean": 0.966,
+        "ci95_lo": 0.9574,
+        "ci95_hi": 0.9742
+      },
+      "one_bit_wrong": {
+        "mean": 0.0,
+        "ci95_lo": 0.0,
+        "ci95_hi": 0.0
+      }
+    }
+  },
+  "score_by_wrong_bits": {
+    "scramble": {
+      "0": [
+        0.00051,
+        4e-05
+      ],
+      "1": [
+        0.01673,
+        0.00321
+      ],
+      "2": [
+        0.01664,
+        0.00342
+      ],
+      "4": [
+        0.01673,
+        0.00339
+      ],
+      "8": [
+        0.01692,
+        0.00328
+      ],
+      "16": [
+        0.01656,
+        0.00339
+      ],
+      "32": [
+        0.01651,
+        0.00343
+      ]
+    },
+    "no_scramble": {
+      "0": [
+        0.00051,
+        4e-05
+      ],
+      "1": [
+        0.0024,
+        0.00076
+      ],
+      "2": [
+        0.00403,
+        0.00168
+      ],
+      "4": [
+        0.00667,
+        0.00294
+      ],
+      "8": [
+        0.01023,
+        0.00427
+      ],
+      "16": [
+        0.01199,
+        0.00447
+      ],
+      "32": [
+        0.0164,
+        0.00546
+      ]
+    }
+  },
+  "known_plaintext": {
+    "scramble": {
+      "n_keys": 8,
+      "guesses_per_key": 30240,
+      "score_found": 0.01349,
+      "score_true_key": 0.0005,
+      "bit_match_pct": 49.02,
+      "right_key_c4": {
+        "mean": 0.9864,
+        "ci95_lo": 0.9593,
+        "ci95_hi": 1.0
+      },
+      "attack_c4": {
+        "mean": 0.0,
+        "ci95_lo": 0.0,
+        "ci95_hi": 0.0
+      }
+    },
+    "no_scramble_control": {
+      "n_keys": 8,
+      "guesses_per_key": 30240,
+      "score_found": 0.00085,
+      "score_true_key": 0.00053,
+      "bit_match_pct": 55.66,
+      "right_key_c4": {
+        "mean": 0.9881,
+        "ci95_lo": 0.9642,
+        "ci95_hi": 1.0
+      },
+      "attack_c4": {
+        "mean": 0.856,
+        "ci95_lo": 0.6015,
+        "ci95_hi": 0.9928
+      }
+    }
+  },
+  "ciphertext_only": {
+    "scramble": {
+      "n_keys": 8,
+      "guesses_per_key": 71648,
+      "score_found": 0.01509,
+      "score_true_key": 0.00133,
+      "bit_match_pct": 50.78,
+      "right_key_c4": {
+        "mean": 0.93,
+        "ci95_lo": 0.86,
+        "ci95_hi": 0.9816
+      },
+      "attack_c4": {
+        "mean": 0.0,
+        "ci95_lo": 0.0,
+        "ci95_hi": 0.0
+      }
+    },
+    "no_scramble_control": {
+      "n_keys": 8,
+      "guesses_per_key": 71648,
+      "score_found": 0.00116,
+      "score_true_key": 0.00101,
+      "bit_match_pct": 57.03,
+      "right_key_c4": {
+        "mean": 0.9503,
+        "ci95_lo": 0.8757,
+        "ci95_hi": 1.0
+      },
+      "attack_c4": {
+        "mean": 0.9352,
+        "ci95_lo": 0.8458,
+        "ci95_hi": 1.0
+      }
+    }
+  }
+}

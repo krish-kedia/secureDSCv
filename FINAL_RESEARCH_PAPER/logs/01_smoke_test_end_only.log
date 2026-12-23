@@ -1,0 +1,8 @@
+[FreshEve_WhiteBoxInit] ep 1/1 -> L_Eve=10.2410
+  [FreshEve_WhiteBoxInit Test] BLEU-1=0.0757 | C4=0.0000 | ContentF1=0.0000 | EmbCos=0.2646
+[Done] V3 Evaluation saved -> /kaggle/working/v3_outputs/V3_SmokeTest_eval.json
+SMOKE TEST PASSED: Stage 1, training and evaluation all ran.
+=== V3 Verification Summary @ 12 dB ===
+  White-Box Key Sensitivity (Bob C4): {'exact_match_0flips': 0.0, 'avalanche_1bit_flip': 0.0, 'avalanche_4bit_flip': 0.0, 'random_wrong_key': 0.0}
+  Post-Hoc Strong Eve (C4 / ContentF1): {'FreshEve_Scratch': (0.0, 0.0), 'FreshEve_WhiteBoxInit': (0.0, 0.0)}
+  Correlated Eve @ rho_s=0.90: {'dist_lambda_c': 0.101, 'zc_eve_bit_kar_pct': 84.57, 'zc_eve_c4': 0.0, 'zc_eve_cf1': 0.0, 'zc_whitebox_c4': 0.0, 'bch1p_eve_bit_kar_pct': 52.73, 'bch1p_eve_exact_pct': 6.25, 'bch1p_eve_c4': 0.0, 'bch1p_whitebox_c4': 0.0, 'bch3p_lhl_eve_bit_kar_pct': 73.14, 'bch3p_lhl_eve_exact_pct': 50.0, 'bch3p_lhl_eve_c4': 0.0, 'bch3p_lhl_whitebox_c4': 0.0}

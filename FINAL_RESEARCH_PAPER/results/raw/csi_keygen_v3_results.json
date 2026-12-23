@@ -1,0 +1,1603 @@
+{
+  "metadata": {
+    "rho_corr": 0.8,
+    "steps": 1400,
+    "device": "cuda"
+  },
+  "borell_analytical_iid_pct": {
+    "0": 66.67,
+    "3": 73.21,
+    "6": 79.48,
+    "9": 84.8,
+    "12": 88.98,
+    "15": 92.1
+  },
+  "iid_baselines": {
+    "RawSign_64": {
+      "snr_sweep_2000": {
+        "0": {
+          "bit_pct": 66.62,
+          "exact_pct": 0.0
+        },
+        "3": {
+          "bit_pct": 73.15,
+          "exact_pct": 0.0
+        },
+        "6": {
+          "bit_pct": 79.58,
+          "exact_pct": 0.0
+        },
+        "9": {
+          "bit_pct": 84.88,
+          "exact_pct": 0.0
+        },
+        "12": {
+          "bit_pct": 89.01,
+          "exact_pct": 0.0
+        },
+        "15": {
+          "bit_pct": 92.21,
+          "exact_pct": 0.6
+        }
+      },
+      "diversity_and_basic": {
+        "diversity": {
+          "n_keys": 10000,
+          "unique_keys": 10000,
+          "unique_pct": 100.0,
+          "avg_hamming": 32.0,
+          "avg_hamming_pct": 50.0,
+          "per_bit_var_mean": 0.9999,
+          "per_bit_var_min": 0.999,
+          "dead_bits": 0
+        },
+        "nist_128k": {
+          "total_bits": 128000,
+          "ones_pct": 50.12,
+          "monobit_p": 0.4048812075988036,
+          "monobit_pass": true,
+          "runs_prereq_pass": true,
+          "total_runs": 63777,
+          "runs_p_exact_nist": 0.21325106769504468,
+          "runs_pass": true,
+          "biased_bits_40_60": 0,
+          "autocorrelation": {
+            "lag_1": 0.5021,
+            "lag_2": 0.5015,
+            "lag_4": 0.4969,
+            "lag_8": 0.4989
+          },
+          "min_entropy_total": 62.43,
+          "min_entropy_worst_bit": 0.9214
+        }
+      },
+      "full_nist_2m": {
+        "n_sequences": 20,
+        "bits_per_sequence": 100000,
+        "total_bits_tested": 2000000,
+        "tests_passed": 13,
+        "total_tests": 13,
+        "joint_8bit_byte_min_entropy": 7.5064,
+        "tests": {
+          "monobit": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5707,
+            "min_p": 0.0236,
+            "pass": true
+          },
+          "block_freq": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.8127,
+            "min_p": 0.0914,
+            "pass": true
+          },
+          "cumsum_fwd": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5592,
+            "min_p": 0.0379,
+            "pass": true
+          },
+          "cumsum_rev": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5801,
+            "min_p": 0.0298,
+            "pass": true
+          },
+          "runs": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4749,
+            "min_p": 0.0436,
+            "pass": true
+          },
+          "longest_run": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.3516,
+            "min_p": 0.084,
+            "pass": true
+          },
+          "matrix_rank": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.3641,
+            "min_p": 0.0455,
+            "pass": true
+          },
+          "spectral_dft": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4775,
+            "min_p": 0.0318,
+            "pass": true
+          },
+          "non_overlap_tmpl": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5742,
+            "min_p": 0.0016,
+            "pass": true
+          },
+          "serial_1": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.3979,
+            "min_p": 0.0113,
+            "pass": true
+          },
+          "serial_2": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.3769,
+            "min_p": 0.0069,
+            "pass": true
+          },
+          "approx_entropy": {
+            "pass_count": 18,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.398,
+            "min_p": 0.0016,
+            "pass": true
+          },
+          "linear_complexity": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6591,
+            "min_p": 0.0046,
+            "pass": true
+          }
+        }
+      }
+    },
+    "V3_Odd_64_iid": {
+      "snr_sweep_2000": {
+        "0": {
+          "bit_pct": 66.65,
+          "exact_pct": 0.0
+        },
+        "3": {
+          "bit_pct": 73.35,
+          "exact_pct": 0.0
+        },
+        "6": {
+          "bit_pct": 79.42,
+          "exact_pct": 0.0
+        },
+        "9": {
+          "bit_pct": 84.93,
+          "exact_pct": 0.0
+        },
+        "12": {
+          "bit_pct": 89.08,
+          "exact_pct": 0.0
+        },
+        "15": {
+          "bit_pct": 92.1,
+          "exact_pct": 0.55
+        }
+      },
+      "diversity_and_basic": {
+        "diversity": {
+          "n_keys": 10000,
+          "unique_keys": 10000,
+          "unique_pct": 100.0,
+          "avg_hamming": 32.02,
+          "avg_hamming_pct": 50.03,
+          "per_bit_var_mean": 0.9999,
+          "per_bit_var_min": 0.9991,
+          "dead_bits": 0
+        },
+        "nist_128k": {
+          "total_bits": 128000,
+          "ones_pct": 50.07,
+          "monobit_p": 0.6386592072943856,
+          "monobit_pass": true,
+          "runs_prereq_pass": true,
+          "total_runs": 63820,
+          "runs_p_exact_nist": 0.3146003213975066,
+          "runs_pass": true,
+          "biased_bits_40_60": 0,
+          "autocorrelation": {
+            "lag_1": 0.5013,
+            "lag_2": 0.4993,
+            "lag_4": 0.5042,
+            "lag_8": 0.5017
+          },
+          "min_entropy_total": 62.34,
+          "min_entropy_worst_bit": 0.9159
+        }
+      },
+      "full_nist_2m": {
+        "n_sequences": 20,
+        "bits_per_sequence": 100000,
+        "total_bits_tested": 2000000,
+        "tests_passed": 13,
+        "total_tests": 13,
+        "joint_8bit_byte_min_entropy": 7.4804,
+        "tests": {
+          "monobit": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6649,
+            "min_p": 0.0685,
+            "pass": true
+          },
+          "block_freq": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.3544,
+            "min_p": 0.036,
+            "pass": true
+          },
+          "cumsum_fwd": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5775,
+            "min_p": 0.1067,
+            "pass": true
+          },
+          "cumsum_rev": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.523,
+            "min_p": 0.1233,
+            "pass": true
+          },
+          "runs": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.3846,
+            "min_p": 0.0525,
+            "pass": true
+          },
+          "longest_run": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.563,
+            "min_p": 0.0187,
+            "pass": true
+          },
+          "matrix_rank": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4364,
+            "min_p": 0.0088,
+            "pass": true
+          },
+          "spectral_dft": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4253,
+            "min_p": 0.0203,
+            "pass": true
+          },
+          "non_overlap_tmpl": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.2799,
+            "min_p": 0.0235,
+            "pass": true
+          },
+          "serial_1": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4605,
+            "min_p": 0.0523,
+            "pass": true
+          },
+          "serial_2": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5279,
+            "min_p": 0.0022,
+            "pass": true
+          },
+          "approx_entropy": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5328,
+            "min_p": 0.0187,
+            "pass": true
+          },
+          "linear_complexity": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5718,
+            "min_p": 0.0318,
+            "pass": true
+          }
+        }
+      }
+    }
+  },
+  "corr_baselines": {
+    "RawSign_64": {
+      "snr_sweep_2000": {
+        "0": {
+          "bit_pct": 66.93,
+          "exact_pct": 0.0
+        },
+        "3": {
+          "bit_pct": 73.3,
+          "exact_pct": 0.0
+        },
+        "6": {
+          "bit_pct": 79.34,
+          "exact_pct": 0.0
+        },
+        "9": {
+          "bit_pct": 85.08,
+          "exact_pct": 0.05
+        },
+        "12": {
+          "bit_pct": 89.05,
+          "exact_pct": 0.05
+        },
+        "15": {
+          "bit_pct": 91.94,
+          "exact_pct": 0.7
+        }
+      },
+      "diversity_and_basic": {
+        "diversity": {
+          "n_keys": 10000,
+          "unique_keys": 10000,
+          "unique_pct": 100.0,
+          "avg_hamming": 31.98,
+          "avg_hamming_pct": 49.97,
+          "per_bit_var_mean": 0.9999,
+          "per_bit_var_min": 0.999,
+          "dead_bits": 0
+        },
+        "nist_128k": {
+          "total_bits": 128000,
+          "ones_pct": 50.13,
+          "monobit_p": 0.33629618667661665,
+          "monobit_pass": true,
+          "runs_prereq_pass": true,
+          "total_runs": 29670,
+          "runs_p_exact_nist": 0.0,
+          "runs_pass": false,
+          "biased_bits_40_60": 0,
+          "autocorrelation": {
+            "lag_1": 0.7725,
+            "lag_2": 0.7054,
+            "lag_4": 0.6251,
+            "lag_8": 0.5492
+          },
+          "min_entropy_total": 62.59,
+          "min_entropy_worst_bit": 0.9255
+        }
+      },
+      "full_nist_2m": {
+        "n_sequences": 20,
+        "bits_per_sequence": 100000,
+        "total_bits_tested": 2000000,
+        "tests_passed": 2,
+        "total_tests": 13,
+        "joint_8bit_byte_min_entropy": 2.9862,
+        "tests": {
+          "monobit": {
+            "pass_count": 16,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.128,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "block_freq": {
+            "pass_count": 0,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "cumsum_fwd": {
+            "pass_count": 11,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.038,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "cumsum_rev": {
+            "pass_count": 12,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0215,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "runs": {
+            "pass_count": 0,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "longest_run": {
+            "pass_count": 0,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "matrix_rank": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.3775,
+            "min_p": 0.0036,
+            "pass": true
+          },
+          "spectral_dft": {
+            "pass_count": 0,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "non_overlap_tmpl": {
+            "pass_count": 0,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "serial_1": {
+            "pass_count": 0,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "serial_2": {
+            "pass_count": 0,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "approx_entropy": {
+            "pass_count": 0,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "linear_complexity": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6075,
+            "min_p": 0.2024,
+            "pass": true
+          }
+        }
+      }
+    },
+    "OrthonormalKLT_64": {
+      "snr_sweep_2000": {
+        "0": {
+          "bit_pct": 66.87,
+          "exact_pct": 0.0
+        },
+        "3": {
+          "bit_pct": 72.56,
+          "exact_pct": 0.0
+        },
+        "6": {
+          "bit_pct": 77.87,
+          "exact_pct": 0.0
+        },
+        "9": {
+          "bit_pct": 83.24,
+          "exact_pct": 0.0
+        },
+        "12": {
+          "bit_pct": 87.6,
+          "exact_pct": 0.05
+        },
+        "15": {
+          "bit_pct": 90.82,
+          "exact_pct": 0.0
+        }
+      },
+      "diversity_and_basic": {
+        "diversity": {
+          "n_keys": 10000,
+          "unique_keys": 10000,
+          "unique_pct": 100.0,
+          "avg_hamming": 32.0,
+          "avg_hamming_pct": 50.01,
+          "per_bit_var_mean": 0.9999,
+          "per_bit_var_min": 0.9995,
+          "dead_bits": 0
+        },
+        "nist_128k": {
+          "total_bits": 128000,
+          "ones_pct": 50.08,
+          "monobit_p": 0.5915050369949166,
+          "monobit_pass": true,
+          "runs_prereq_pass": true,
+          "total_runs": 63983,
+          "runs_p_exact_nist": 0.9249279503300388,
+          "runs_pass": true,
+          "biased_bits_40_60": 0,
+          "autocorrelation": {
+            "lag_1": 0.5,
+            "lag_2": 0.5024,
+            "lag_4": 0.5008,
+            "lag_8": 0.5026
+          },
+          "min_entropy_total": 62.69,
+          "min_entropy_worst_bit": 0.9282
+        }
+      },
+      "full_nist_2m": {
+        "n_sequences": 20,
+        "bits_per_sequence": 100000,
+        "total_bits_tested": 2000000,
+        "tests_passed": 13,
+        "total_tests": 13,
+        "joint_8bit_byte_min_entropy": 7.4548,
+        "tests": {
+          "monobit": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5132,
+            "min_p": 0.0102,
+            "pass": true
+          },
+          "block_freq": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4856,
+            "min_p": 0.125,
+            "pass": true
+          },
+          "cumsum_fwd": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4864,
+            "min_p": 0.0194,
+            "pass": true
+          },
+          "cumsum_rev": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.3401,
+            "min_p": 0.0183,
+            "pass": true
+          },
+          "runs": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4343,
+            "min_p": 0.0919,
+            "pass": true
+          },
+          "longest_run": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5503,
+            "min_p": 0.0267,
+            "pass": true
+          },
+          "matrix_rank": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6521,
+            "min_p": 0.1102,
+            "pass": true
+          },
+          "spectral_dft": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.3098,
+            "min_p": 0.0008,
+            "pass": true
+          },
+          "non_overlap_tmpl": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5701,
+            "min_p": 0.0728,
+            "pass": true
+          },
+          "serial_1": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6188,
+            "min_p": 0.0885,
+            "pass": true
+          },
+          "serial_2": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5981,
+            "min_p": 0.076,
+            "pass": true
+          },
+          "approx_entropy": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6447,
+            "min_p": 0.0377,
+            "pass": true
+          },
+          "linear_complexity": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6288,
+            "min_p": 0.0289,
+            "pass": true
+          }
+        }
+      }
+    },
+    "WhitenedPCA_64": {
+      "snr_sweep_2000": {
+        "0": {
+          "bit_pct": 55.92,
+          "exact_pct": 0.0
+        },
+        "3": {
+          "bit_pct": 59.85,
+          "exact_pct": 0.0
+        },
+        "6": {
+          "bit_pct": 65.7,
+          "exact_pct": 0.0
+        },
+        "9": {
+          "bit_pct": 72.09,
+          "exact_pct": 0.0
+        },
+        "12": {
+          "bit_pct": 78.45,
+          "exact_pct": 0.0
+        },
+        "15": {
+          "bit_pct": 83.81,
+          "exact_pct": 0.0
+        }
+      },
+      "diversity_and_basic": {
+        "diversity": {
+          "n_keys": 10000,
+          "unique_keys": 10000,
+          "unique_pct": 100.0,
+          "avg_hamming": 31.99,
+          "avg_hamming_pct": 49.98,
+          "per_bit_var_mean": 0.9999,
+          "per_bit_var_min": 0.9994,
+          "dead_bits": 0
+        },
+        "nist_128k": {
+          "total_bits": 128000,
+          "ones_pct": 50.08,
+          "monobit_p": 0.5761501220305789,
+          "monobit_pass": true,
+          "runs_prereq_pass": true,
+          "total_runs": 68138,
+          "runs_p_exact_nist": 2.153410101291452e-118,
+          "runs_pass": false,
+          "biased_bits_40_60": 0,
+          "autocorrelation": {
+            "lag_1": 0.4671,
+            "lag_2": 0.5002,
+            "lag_4": 0.4985,
+            "lag_8": 0.4994
+          },
+          "min_entropy_total": 62.42,
+          "min_entropy_worst_bit": 0.9324
+        }
+      },
+      "full_nist_2m": {
+        "n_sequences": 20,
+        "bits_per_sequence": 100000,
+        "total_bits_tested": 2000000,
+        "tests_passed": 8,
+        "total_tests": 13,
+        "joint_8bit_byte_min_entropy": 7.1178,
+        "tests": {
+          "monobit": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5069,
+            "min_p": 0.0676,
+            "pass": true
+          },
+          "block_freq": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.9974,
+            "min_p": 0.9561,
+            "pass": true
+          },
+          "cumsum_fwd": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.519,
+            "min_p": 0.0389,
+            "pass": true
+          },
+          "cumsum_rev": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5357,
+            "min_p": 0.0621,
+            "pass": true
+          },
+          "runs": {
+            "pass_count": 0,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "longest_run": {
+            "pass_count": 11,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0723,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "matrix_rank": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5985,
+            "min_p": 0.0614,
+            "pass": true
+          },
+          "spectral_dft": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.2289,
+            "min_p": 0.0002,
+            "pass": true
+          },
+          "non_overlap_tmpl": {
+            "pass_count": 4,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0003,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "serial_1": {
+            "pass_count": 0,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "serial_2": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.386,
+            "min_p": 0.0532,
+            "pass": true
+          },
+          "approx_entropy": {
+            "pass_count": 0,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "linear_complexity": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5465,
+            "min_p": 0.1047,
+            "pass": true
+          }
+        }
+      }
+    },
+    "V3_Odd_64_corr": {
+      "snr_sweep_2000": {
+        "0": {
+          "bit_pct": 75.27,
+          "exact_pct": 0.0
+        },
+        "3": {
+          "bit_pct": 80.92,
+          "exact_pct": 0.0
+        },
+        "6": {
+          "bit_pct": 85.68,
+          "exact_pct": 0.05
+        },
+        "9": {
+          "bit_pct": 89.6,
+          "exact_pct": 0.05
+        },
+        "12": {
+          "bit_pct": 92.53,
+          "exact_pct": 0.5
+        },
+        "15": {
+          "bit_pct": 94.56,
+          "exact_pct": 2.55
+        }
+      },
+      "diversity_and_basic": {
+        "diversity": {
+          "n_keys": 10000,
+          "unique_keys": 10000,
+          "unique_pct": 100.0,
+          "avg_hamming": 32.0,
+          "avg_hamming_pct": 50.0,
+          "per_bit_var_mean": 0.9999,
+          "per_bit_var_min": 0.9994,
+          "dead_bits": 0
+        },
+        "nist_128k": {
+          "total_bits": 128000,
+          "ones_pct": 50.23,
+          "monobit_p": 0.10379244559222547,
+          "monobit_pass": true,
+          "runs_prereq_pass": true,
+          "total_runs": 64603,
+          "runs_p_exact_nist": 0.0007292514696988492,
+          "runs_pass": false,
+          "biased_bits_40_60": 0,
+          "autocorrelation": {
+            "lag_1": 0.4954,
+            "lag_2": 0.5025,
+            "lag_4": 0.4869,
+            "lag_8": 0.5018
+          },
+          "min_entropy_total": 62.59,
+          "min_entropy_worst_bit": 0.9337
+        }
+      },
+      "full_nist_2m": {
+        "n_sequences": 20,
+        "bits_per_sequence": 100000,
+        "total_bits_tested": 2000000,
+        "tests_passed": 10,
+        "total_tests": 13,
+        "joint_8bit_byte_min_entropy": 7.2433,
+        "tests": {
+          "monobit": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4698,
+            "min_p": 0.0553,
+            "pass": true
+          },
+          "block_freq": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.9821,
+            "min_p": 0.7419,
+            "pass": true
+          },
+          "cumsum_fwd": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5759,
+            "min_p": 0.0726,
+            "pass": true
+          },
+          "cumsum_rev": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6373,
+            "min_p": 0.0471,
+            "pass": true
+          },
+          "runs": {
+            "pass_count": 10,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0149,
+            "min_p": 0.0001,
+            "pass": false
+          },
+          "longest_run": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5362,
+            "min_p": 0.0239,
+            "pass": true
+          },
+          "matrix_rank": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4859,
+            "min_p": 0.0932,
+            "pass": true
+          },
+          "spectral_dft": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4975,
+            "min_p": 0.009,
+            "pass": true
+          },
+          "non_overlap_tmpl": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4099,
+            "min_p": 0.0547,
+            "pass": true
+          },
+          "serial_1": {
+            "pass_count": 0,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "serial_2": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.1932,
+            "min_p": 0.0512,
+            "pass": true
+          },
+          "approx_entropy": {
+            "pass_count": 2,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.0,
+            "min_p": 0.0,
+            "pass": false
+          },
+          "linear_complexity": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4972,
+            "min_p": 0.0012,
+            "pass": true
+          }
+        }
+      }
+    }
+  },
+  "reconciled_corr": {
+    "1P_BCH": {
+      "snr_sweep_2000": {
+        "0": {
+          "bit_pct": 50.96,
+          "exact_pct": 2.15
+        },
+        "3": {
+          "bit_pct": 61.73,
+          "exact_pct": 23.75
+        },
+        "6": {
+          "bit_pct": 89.17,
+          "exact_pct": 78.2
+        },
+        "9": {
+          "bit_pct": 99.24,
+          "exact_pct": 98.45
+        },
+        "12": {
+          "bit_pct": 100.0,
+          "exact_pct": 100.0
+        },
+        "15": {
+          "bit_pct": 100.0,
+          "exact_pct": 100.0
+        }
+      },
+      "diversity_and_basic": {
+        "diversity": {
+          "n_keys": 10000,
+          "unique_keys": 10000,
+          "unique_pct": 100.0,
+          "avg_hamming": 32.02,
+          "avg_hamming_pct": 50.02,
+          "per_bit_var_mean": 0.9999,
+          "per_bit_var_min": 0.9986,
+          "dead_bits": 0
+        },
+        "nist_128k": {
+          "total_bits": 128000,
+          "ones_pct": 49.94,
+          "monobit_p": 0.6709439001361088,
+          "monobit_pass": true,
+          "runs_prereq_pass": true,
+          "total_runs": 64262,
+          "runs_p_exact_nist": 0.14288515194969975,
+          "runs_pass": true,
+          "biased_bits_40_60": 0,
+          "autocorrelation": {
+            "lag_1": 0.4981,
+            "lag_2": 0.5002,
+            "lag_4": 0.4976,
+            "lag_8": 0.4983
+          },
+          "min_entropy_total": 62.56,
+          "min_entropy_worst_bit": 0.9228
+        }
+      },
+      "full_nist_2m": {
+        "n_sequences": 20,
+        "bits_per_sequence": 100000,
+        "total_bits_tested": 2000000,
+        "tests_passed": 13,
+        "total_tests": 13,
+        "joint_8bit_byte_min_entropy": 7.357,
+        "tests": {
+          "monobit": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.3594,
+            "min_p": 0.0336,
+            "pass": true
+          },
+          "block_freq": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4086,
+            "min_p": 0.0325,
+            "pass": true
+          },
+          "cumsum_fwd": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4958,
+            "min_p": 0.0115,
+            "pass": true
+          },
+          "cumsum_rev": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.3636,
+            "min_p": 0.0419,
+            "pass": true
+          },
+          "runs": {
+            "pass_count": 18,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.455,
+            "min_p": 0.0027,
+            "pass": true
+          },
+          "longest_run": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6509,
+            "min_p": 0.0142,
+            "pass": true
+          },
+          "matrix_rank": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.617,
+            "min_p": 0.0764,
+            "pass": true
+          },
+          "spectral_dft": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5429,
+            "min_p": 0.007,
+            "pass": true
+          },
+          "non_overlap_tmpl": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5603,
+            "min_p": 0.0015,
+            "pass": true
+          },
+          "serial_1": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4271,
+            "min_p": 0.0368,
+            "pass": true
+          },
+          "serial_2": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5171,
+            "min_p": 0.049,
+            "pass": true
+          },
+          "approx_entropy": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6451,
+            "min_p": 0.0292,
+            "pass": true
+          },
+          "linear_complexity": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4738,
+            "min_p": 0.0094,
+            "pass": true
+          }
+        }
+      }
+    },
+    "2P_BCH": {
+      "snr_sweep_2000": {
+        "0": {
+          "bit_pct": 80.57,
+          "exact_pct": 61.1
+        },
+        "3": {
+          "bit_pct": 99.33,
+          "exact_pct": 98.65
+        },
+        "6": {
+          "bit_pct": 100.0,
+          "exact_pct": 100.0
+        },
+        "9": {
+          "bit_pct": 100.0,
+          "exact_pct": 100.0
+        },
+        "12": {
+          "bit_pct": 100.0,
+          "exact_pct": 100.0
+        },
+        "15": {
+          "bit_pct": 100.0,
+          "exact_pct": 100.0
+        }
+      },
+      "diversity_and_basic": {
+        "diversity": {
+          "n_keys": 10000,
+          "unique_keys": 10000,
+          "unique_pct": 100.0,
+          "avg_hamming": 31.99,
+          "avg_hamming_pct": 49.98,
+          "per_bit_var_mean": 0.9999,
+          "per_bit_var_min": 0.9995,
+          "dead_bits": 0
+        },
+        "nist_128k": {
+          "total_bits": 128000,
+          "ones_pct": 49.99,
+          "monobit_p": 0.937619342679267,
+          "monobit_pass": true,
+          "runs_prereq_pass": true,
+          "total_runs": 63878,
+          "runs_p_exact_nist": 0.4952492920249699,
+          "runs_pass": true,
+          "biased_bits_40_60": 0,
+          "autocorrelation": {
+            "lag_1": 0.501,
+            "lag_2": 0.5024,
+            "lag_4": 0.4994,
+            "lag_8": 0.4981
+          },
+          "min_entropy_total": 62.23,
+          "min_entropy_worst_bit": 0.92
+        }
+      },
+      "full_nist_2m": {
+        "n_sequences": 20,
+        "bits_per_sequence": 100000,
+        "total_bits_tested": 2000000,
+        "tests_passed": 13,
+        "total_tests": 13,
+        "joint_8bit_byte_min_entropy": 7.5064,
+        "tests": {
+          "monobit": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5014,
+            "min_p": 0.0116,
+            "pass": true
+          },
+          "block_freq": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4675,
+            "min_p": 0.0294,
+            "pass": true
+          },
+          "cumsum_fwd": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5941,
+            "min_p": 0.0189,
+            "pass": true
+          },
+          "cumsum_rev": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5941,
+            "min_p": 0.0093,
+            "pass": true
+          },
+          "runs": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5128,
+            "min_p": 0.0888,
+            "pass": true
+          },
+          "longest_run": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5697,
+            "min_p": 0.0419,
+            "pass": true
+          },
+          "matrix_rank": {
+            "pass_count": 18,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.243,
+            "min_p": 0.0041,
+            "pass": true
+          },
+          "spectral_dft": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5142,
+            "min_p": 0.1389,
+            "pass": true
+          },
+          "non_overlap_tmpl": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.48,
+            "min_p": 0.0753,
+            "pass": true
+          },
+          "serial_1": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5439,
+            "min_p": 0.1876,
+            "pass": true
+          },
+          "serial_2": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6292,
+            "min_p": 0.2016,
+            "pass": true
+          },
+          "approx_entropy": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6682,
+            "min_p": 0.0572,
+            "pass": true
+          },
+          "linear_complexity": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4537,
+            "min_p": 0.0081,
+            "pass": true
+          }
+        }
+      }
+    },
+    "3P_BCH_LHL": {
+      "snr_sweep_2000": {
+        "0": {
+          "bit_pct": 51.14,
+          "exact_pct": 2.5
+        },
+        "3": {
+          "bit_pct": 81.32,
+          "exact_pct": 62.7
+        },
+        "6": {
+          "bit_pct": 99.73,
+          "exact_pct": 99.5
+        },
+        "9": {
+          "bit_pct": 100.0,
+          "exact_pct": 100.0
+        },
+        "12": {
+          "bit_pct": 100.0,
+          "exact_pct": 100.0
+        },
+        "15": {
+          "bit_pct": 100.0,
+          "exact_pct": 100.0
+        }
+      },
+      "diversity_and_basic": {
+        "diversity": {
+          "n_keys": 10000,
+          "unique_keys": 10000,
+          "unique_pct": 100.0,
+          "avg_hamming": 32.04,
+          "avg_hamming_pct": 50.06,
+          "per_bit_var_mean": 0.9999,
+          "per_bit_var_min": 0.9995,
+          "dead_bits": 0
+        },
+        "nist_128k": {
+          "total_bits": 128000,
+          "ones_pct": 50.24,
+          "monobit_p": 0.09136683262642599,
+          "monobit_pass": true,
+          "runs_prereq_pass": true,
+          "total_runs": 63852,
+          "runs_p_exact_nist": 0.41255991445467416,
+          "runs_pass": true,
+          "biased_bits_40_60": 0,
+          "autocorrelation": {
+            "lag_1": 0.5016,
+            "lag_2": 0.4997,
+            "lag_4": 0.4997,
+            "lag_8": 0.5008
+          },
+          "min_entropy_total": 62.36,
+          "min_entropy_worst_bit": 0.9214
+        }
+      },
+      "full_nist_2m": {
+        "n_sequences": 20,
+        "bits_per_sequence": 100000,
+        "total_bits_tested": 2000000,
+        "tests_passed": 13,
+        "total_tests": 13,
+        "joint_8bit_byte_min_entropy": 7.5328,
+        "tests": {
+          "monobit": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6108,
+            "min_p": 0.0755,
+            "pass": true
+          },
+          "block_freq": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.4751,
+            "min_p": 0.0529,
+            "pass": true
+          },
+          "cumsum_fwd": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5913,
+            "min_p": 0.0866,
+            "pass": true
+          },
+          "cumsum_rev": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6127,
+            "min_p": 0.0984,
+            "pass": true
+          },
+          "runs": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5488,
+            "min_p": 0.0465,
+            "pass": true
+          },
+          "longest_run": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.7484,
+            "min_p": 0.0762,
+            "pass": true
+          },
+          "matrix_rank": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5018,
+            "min_p": 0.0171,
+            "pass": true
+          },
+          "spectral_dft": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5052,
+            "min_p": 0.0817,
+            "pass": true
+          },
+          "non_overlap_tmpl": {
+            "pass_count": 19,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5479,
+            "min_p": 0.001,
+            "pass": true
+          },
+          "serial_1": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.6922,
+            "min_p": 0.0352,
+            "pass": true
+          },
+          "serial_2": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5052,
+            "min_p": 0.0555,
+            "pass": true
+          },
+          "approx_entropy": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5699,
+            "min_p": 0.0379,
+            "pass": true
+          },
+          "linear_complexity": {
+            "pass_count": 20,
+            "total_seq": 20,
+            "min_required": 18,
+            "median_p": 0.5391,
+            "min_p": 0.0272,
+            "pass": true
+          }
+        }
+      }
+    }
+  },
+  "raw_128bit_entropy_upper_bound": {
+    "iid": 128.0,
+    "corr": 87.7
+  },
+  "attacker_test_corr": {
+    "V3_Odd_64_corr": {
+      "per_bit_acc_pct": 50.06,
+      "exact_match_pct": 0.0,
+      "best_bit_pct": 51.1,
+      "bits_above_55pct": 0
+    },
+    "1P_BCH_AllPublic": {
+      "per_bit_acc_pct": 50.03,
+      "exact_match_pct": 0.0,
+      "best_bit_pct": 51.05,
+      "bits_above_55pct": 0
+    },
+    "3P_BCH_LHL_AllPublic": {
+      "per_bit_acc_pct": 49.9,
+      "exact_match_pct": 0.0,
+      "best_bit_pct": 51.07,
+      "bits_above_55pct": 0
+    }
+  },
+  "elapsed_sec": 257.85
+}
